@@ -3,9 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Английская версия — en/index.html, зеркало этой страницы: общие правки вносить в обе. -->
+  <script>
+    // Язык: сохранённый выбор (переключатель RU/EN) → иначе основной язык браузера.
+    // Русский основной — остаёмся здесь, остальные — на английскую. Ботов не перенаправляем.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      var want = saved || (first.indexOf('ru') === 0 ? 'ru' : 'en');
+      if (want === 'en' && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace('en/' + location.hash);
+    })();
+  </script>
   <title>Vic Torr — постпанк · альтернатива · рок</title>
   <meta name="description" content="Vic Torr — пишу песни, под которые хочется жить. Постпанк · альтернатива · рок, под который танцуют. Minsk · Edinburgh · Moscow.">
   <meta name="theme-color" content="#111111">
+
+  <link rel="canonical" href="https://www.vic-torr.com/">
+  <link rel="alternate" hreflang="ru" href="https://www.vic-torr.com/">
+  <link rel="alternate" hreflang="en" href="https://www.vic-torr.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.vic-torr.com/en/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.vic-torr.com/">
@@ -71,6 +88,10 @@
         <svg class="nav__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
         <span class="nav__text">Контакты</span>
       </a>
+      <div class="lang" role="group" aria-label="Язык">
+        <a class="lang__link is-current" href="./" hreflang="ru" data-lang="ru" aria-current="page" aria-label="Русская версия">RU</a>
+        <a class="lang__link" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+      </div>
     </div>
   </nav>
 
@@ -80,21 +101,27 @@
       <div class="eyebrow"><span class="mark"></span><span>01 — слушать</span></div>
       <div class="releases">
         <article class="release">
-          <!-- Обложка нажимается как кнопка «Слушать»; для клавиатуры и скринридеров её дублирует кнопка.
-               data-listen открывает pop-up #pick с прямыми ссылками на трек; без JS работает href -->
-          <a class="cover release__cover" href="https://link.1mp.ru/potr" target="_blank" rel="noopener" data-listen="poteryat" tabindex="-1" aria-hidden="true">
-            <img src="images/cover-poteryat.webp" alt="Обложка сингла «Потерять»" width="1200" height="1200">
-            <div class="release__badge"><span class="mark"></span><span>вышел · 10 ноября</span></div>
+          <!-- Обложка нажимается как кнопка «Пресейв»; для клавиатуры и скринридеров её дублирует кнопка.
+               До релиза прямых ссылок на площадки нет — без data-listen, сразу на ссылку лейбла.
+               data-release-link — только для счётчика (main.js) -->
+          <a class="cover release__cover" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-release-link="pod-mesyatsem" tabindex="-1" aria-hidden="true">
+            <img src="images/cover-pod-mesyatsem.webp" alt="Обложка сингла «Под месяцем стальным»" width="1200" height="1200">
+            <div class="release__badge"><span class="mark"></span><span>пресейв открыт</span></div>
           </a>
           <div class="release__meta">
-            <h2 class="release__title">Потерять</h2>
+            <h2 class="release__title">Под месяцем стальным</h2>
             <div class="release__type">сингл</div>
           </div>
-          <a class="btn btn--yellow" href="https://link.1mp.ru/potr" target="_blank" rel="noopener" data-listen="poteryat">Слушать</a>
+          <a class="btn btn--yellow" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-release-link="pod-mesyatsem">Пресейв</a>
         </article>
 
         <!-- data-listen открывает pop-up #pick с прямыми ссылками на трек; без JS работает href -->
         <div class="catalog">
+          <a class="tile" href="https://link.1mp.ru/potr" target="_blank" rel="noopener" data-listen="poteryat">
+            <div class="cover"><img src="images/cover-poteryat.webp" alt="" width="1200" height="1200" loading="lazy"></div>
+            <div class="tile__title">Потерять</div>
+            <div class="tile__type">сингл</div>
+          </a>
           <a class="tile" href="https://link.1mp.ru/knsv" target="_blank" rel="noopener" data-listen="koni">
             <div class="cover"><img src="images/cover-koni.webp" alt="" width="1200" height="1200" loading="lazy"></div>
             <div class="tile__title">Кони</div>
@@ -110,14 +137,14 @@
             <div class="tile__title">Дубай</div>
             <div class="tile__type">сингл</div>
           </a>
-          <a class="tile" href="https://link.1mp.ru/vtng" target="_blank" rel="noopener" data-listen="ne-geroy">
-            <div class="cover"><img src="images/cover-ne-geroy.webp" alt="" width="1200" height="1200" loading="lazy"></div>
-            <div class="tile__title">Не герой</div>
-            <div class="tile__type">сингл</div>
-          </a>
           <!-- Плиток всегда четыре (2×2). Новый релиз — новая плитка первой, последняя плитка уходит строкой в «Ранее» -->
           <div class="archive">
             <div class="archive__label">Ранее</div>
+            <a class="archive__row" href="https://link.1mp.ru/vtng" target="_blank" rel="noopener" data-listen="ne-geroy">
+              <img class="archive__cover" src="images/cover-ne-geroy.webp" alt="" width="1200" height="1200" loading="lazy">
+              <span class="archive__title">Не герой</span>
+              <span class="archive__type">сингл</span>
+            </a>
             <a class="archive__row" href="https://music.yandex.ru/album/36832441/track/139671926" target="_blank" rel="noopener" data-listen="muzyka">
               <img class="archive__cover" src="images/cover-muzyka.webp" alt="" width="1200" height="1200" loading="lazy">
               <span class="archive__title">Музыка</span>
@@ -174,8 +201,8 @@
         <div class="platforms__grid">
           <a class="platform" href="https://music.apple.com/ru/artist/vic-torr/1812423510" target="_blank" rel="noopener" aria-label="Apple Music"><img src="images/logo-apple-music.svg" alt=""></a>
           <a class="platform" href="https://zvuk.com/artist/212249377" target="_blank" rel="noopener" aria-label="Звук"><img src="images/logo-zvuk.svg" alt=""></a>
-          <a class="platform" href="https://music.mts.ru/search?text=Vic%20Torr" target="_blank" rel="noopener" aria-label="КИОН"><img src="images/logo-kion.svg" alt=""></a>
-          <a class="platform" href="https://vk.ru/vic_torr_808" target="_blank" rel="noopener" aria-label="VK Музыка"><img src="images/logo-vk.svg" alt=""></a>
+          <a class="platform" href="https://music.mts.ru/artist/14641074" target="_blank" rel="noopener" aria-label="КИОН"><img src="images/logo-kion.svg" alt=""></a>
+          <a class="platform" href="https://vk.ru/artist/victorr" target="_blank" rel="noopener" aria-label="VK Музыка"><img src="images/logo-vk.svg" alt=""></a>
           <a class="platform" href="https://music.yandex.com/artist/14641074" target="_blank" rel="noopener" aria-label="Яндекс Музыка"><img src="images/logo-yandex-music.svg" alt=""></a>
           <a class="platform" href="https://open.spotify.com/artist/14MVZPlVW6Degg2ysmU5Xh" target="_blank" rel="noopener" aria-label="Spotify"><img src="images/logo-spotify.svg" alt=""></a>
         </div>
@@ -418,7 +445,7 @@
           <a class="platform" href="https://music.apple.com/ru/album/1816811294" target="_blank" rel="noopener" aria-label="Apple Music"><img src="images/logo-apple-music.svg" alt=""></a>
           <a class="platform" href="https://zvuk.com/track/144320716" target="_blank" rel="noopener" aria-label="Звук"><img src="images/logo-zvuk.svg" alt=""></a>
           <a class="platform" href="https://music.mts.ru/album/36832441" target="_blank" rel="noopener" aria-label="КИОН"><img src="images/logo-kion.svg" alt=""></a>
-          <a class="platform" href="https://vk.ru/vic_torr_808" target="_blank" rel="noopener" aria-label="VK Музыка"><img src="images/logo-vk.svg" alt=""></a>
+          <a class="platform" href="https://vk.ru/artist/victorr" target="_blank" rel="noopener" aria-label="VK Музыка"><img src="images/logo-vk.svg" alt=""></a>
           <a class="platform" href="https://music.yandex.ru/album/36832441/track/139671926" target="_blank" rel="noopener" aria-label="Яндекс Музыка"><img src="images/logo-yandex-music.svg" alt=""></a>
           <a class="platform" href="https://open.spotify.com/track/0xQKmFVWhiz0DTBvCxkB2i" target="_blank" rel="noopener" aria-label="Spotify"><img src="images/logo-spotify.svg" alt=""></a>
         </div>

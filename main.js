@@ -6,6 +6,25 @@ const BOOKING_EMAIL = 'vic.torr.live@gmail.com';
 
 document.documentElement.classList.add('js');
 
+// Тексты, которые пишет скрипт: русская версия — /index.html, английская — /en/index.html (по <html lang>)
+const EN = document.documentElement.lang === 'en';
+const T = EN ? {
+  where: 'Where to listen to', fill: 'Enter a phone, Telegram or email.',
+  phone: 'Phone', email: 'Email', sending: 'Sending…', submit: 'Send request',
+  fail: 'Could not send. Write to ' + BOOKING_EMAIL + ' or to Dmitriy on Telegram.',
+} : {
+  where: 'Где слушать', fill: 'Укажите телефон, Telegram или почту.',
+  phone: 'Телефон', email: 'Почта', sending: 'Отправляем…', submit: 'Отправить заявку',
+  fail: 'Не получилось отправить. Напишите на ' + BOOKING_EMAIL + ' или Дмитрию в Telegram.',
+};
+
+// Переключатель RU/EN: запоминаем выбор — автоопределение по языку браузера больше не вмешивается
+document.querySelectorAll('[data-lang]').forEach((link) => {
+  link.addEventListener('click', () => {
+    try { localStorage.setItem('lang', link.dataset.lang); } catch (err) { /* приватный режим */ }
+  });
+});
+
 // Плавный скролл «Слушать» → блок платформ
 document.querySelectorAll('[data-scroll-to]').forEach((link) => {
   link.addEventListener('click', (e) => {
@@ -90,7 +109,7 @@ if (pick && pick.showModal) {
       if (!group) return;
       e.preventDefault();
       groups.forEach((g) => { g.hidden = g !== group; });
-      pick.setAttribute('aria-label', 'Где слушать «' + group.dataset.title + '»');
+      pick.setAttribute('aria-label', T.where + ' «' + group.dataset.title + '»');
       videos.forEach((v) => v.pause());
       pick.showModal();
       document.body.classList.add('no-scroll');
@@ -124,6 +143,8 @@ document.addEventListener('click', (e) => {
 
   const release = el.dataset.listen || el.dataset.releaseLink;
   if (release) goal('listen_click', { release });
+  if (el.dataset.releaseLink) goal('presave_click', { release: el.dataset.releaseLink });
+  if (el.dataset.lang) goal('lang_switch', { lang: el.dataset.lang });
 
   // Площадка в pop-up #pick — конкретный трек; в блоке #platforms — страница артиста
   if (el.classList.contains('platform')) {
@@ -198,14 +219,14 @@ if (toggle && form) {
     );
 
     if (!data.phone && !data.telegram && !data.email) {
-      showError('Укажите телефон, Telegram или почту.');
+      showError(T.fill);
       return;
     }
 
     goal('booking_click', { type: 'submit' });
 
     if (!BOOKING_ENDPOINT) {
-      const body = 'Телефон: ' + data.phone + '\nTelegram: ' + data.telegram + '\nПочта: ' + data.email + '\n\n' + data.message;
+      const body = T.phone + ': ' + data.phone + '\nTelegram: ' + data.telegram + '\n' + T.email + ': ' + data.email + '\n\n' + data.message;
       window.location.href = 'mailto:' + BOOKING_EMAIL +
         '?subject=' + encodeURIComponent('Booking Vic Torr Live Show') +
         '&body=' + encodeURIComponent(body);
@@ -213,7 +234,7 @@ if (toggle && form) {
     }
 
     submit.disabled = true;
-    submit.textContent = 'Отправляем…';
+    submit.textContent = T.sending;
     try {
       const r = await fetch(BOOKING_ENDPOINT, {
         method: 'POST',
@@ -226,10 +247,10 @@ if (toggle && form) {
       toggle.setAttribute('aria-expanded', 'false');
       sent.hidden = false;
     } catch (err) {
-      showError('Не получилось отправить. Напишите на ' + BOOKING_EMAIL + ' или Дмитрию в Telegram.');
+      showError(T.fail);
     } finally {
       submit.disabled = false;
-      submit.textContent = 'Отправить заявку';
+      submit.textContent = T.submit;
     }
   });
 }

@@ -154,6 +154,12 @@ html { scroll-padding-top: 72px; }
 .hor-nav__link:hover, .hor-nav__link.is-active { color: var(--text); }
 .hor-nav__link.is-active::after { transform: scaleX(1); }
 .hor-nav__link:focus-visible { outline-offset: -2px; }
+/* Переключатель RU/EN (стили .lang — в общем ../style.css). До 640px меню тесное:
+   показываем только язык, на который переключаемся */
+@media (max-width: 639px) {
+  .hor-nav__in { gap: 10px; }
+  .hor-nav .lang__link.is-current { display: none; }
+}
 
 /* ---------- 1. Первый экран (мобильный: текст, под ним видео) ---------- */
 .hor-hero { --h1: clamp(72px, 10vw, 140px); padding-top: 24px; padding-bottom: 8px; }

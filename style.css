@@ -272,6 +272,35 @@ a:hover { color: var(--text); }
 .nav__icon { display: block; }
 .nav__text { display: none; }
 
+/* Переключатель языка RU/EN — последним в меню, всегда на виду */
+.lang {
+  flex: none;
+  align-self: center;
+  display: flex;
+  padding: 2px;
+  border: 1px solid rgba(244,244,242,.32);
+  border-radius: 999px;
+}
+.lang__link {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 26px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--gray);
+  text-decoration: none;
+  transition: var(--ease);
+}
+.lang__link:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.lang__link.is-current { color: var(--bg); background: var(--text); }
+
+@media (min-width: 640px) {
+  .lang__link { min-width: 38px; height: 30px; font-size: 13px; letter-spacing: .12em; }
+}
+
 @media (min-width: 640px) {
   .nav { position: sticky; }
   .nav__in { justify-content: flex-start; gap: 32px; }

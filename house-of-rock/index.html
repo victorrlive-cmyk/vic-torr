@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Английская версия — en/index.html, зеркало этой страницы: общие правки вносить в обе. -->
+  <script>
+    // Язык: сохранённый выбор (переключатель RU/EN, общий с главной) → иначе основной язык браузера.
+    // Русский основной — остаёмся здесь, остальные — на английскую. Ботов не перенаправляем.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      var want = saved || (first.indexOf('ru') === 0 ? 'ru' : 'en');
+      if (want === 'en' && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace('en/' + location.hash);
+    })();
+  </script>
   <title>House of Rock — Vic Torr + Prosvet</title>
   <meta name="description" content="Живой сет Vic Torr + Prosvet: рок-хиты в танцевальном house. Для открытий и корпоративов.">
   <meta name="robots" content="noindex">
@@ -45,9 +57,13 @@
         <span class="hor-duet__x" aria-hidden="true"></span>
         <img class="hor-duet__prosvet" src="../images/logo-prosvet.svg" alt="Prosvet">
       </a>
-      <a class="hor-nav__link" href="#program">House of Rock</a>
+      <a class="hor-nav__link" href="#program"><span class="hor-nav__long">House of Rock</span><span class="hor-nav__short">Шоу</span></a>
       <a class="hor-nav__link" href="#duo"><span class="hor-nav__long">Кто на сцене</span><span class="hor-nav__short">Дуэт</span></a>
       <a class="hor-nav__more" href="#contacts"><span class="hor-nav__long">Контакты директоров</span><span class="hor-nav__short">Контакты</span> <span class="hor-nav__arrow" aria-hidden="true">↓</span></a>
+      <div class="lang" role="group" aria-label="Язык">
+        <a class="lang__link is-current" href="./" hreflang="ru" data-lang="ru" aria-current="page" aria-label="Русская версия">RU</a>
+        <a class="lang__link" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+      </div>
     </div>
   </nav>
 
