@@ -6,19 +6,27 @@ const BOOKING_EMAIL = 'vic.torr.live@gmail.com';
 
 document.documentElement.classList.add('js');
 
-// Тексты, которые пишет скрипт: русская версия — /index.html, английская — /en/index.html (по <html lang>)
-const EN = document.documentElement.lang === 'en';
-const T = EN ? {
-  where: 'Where to listen to', fill: 'Enter a phone, Telegram or email.',
-  phone: 'Phone', email: 'Email', sending: 'Sending…', submit: 'Send request',
-  fail: 'Could not send. Write to ' + BOOKING_EMAIL + ' or to Dmitriy on Telegram.',
-} : {
-  where: 'Где слушать', fill: 'Укажите телефон, Telegram или почту.',
-  phone: 'Телефон', email: 'Почта', sending: 'Отправляем…', submit: 'Отправить заявку',
-  fail: 'Не получилось отправить. Напишите на ' + BOOKING_EMAIL + ' или Дмитрию в Telegram.',
+// Тексты, которые пишет скрипт: русская версия — /index.html, английская — /en/, беларуская — /be/ (по <html lang>)
+const TEXTS = {
+  ru: {
+    where: 'Где слушать', fill: 'Укажите телефон, Telegram или почту.',
+    phone: 'Телефон', email: 'Почта', sending: 'Отправляем…', submit: 'Отправить заявку',
+    fail: 'Не получилось отправить. Напишите на ' + BOOKING_EMAIL + ' или Дмитрию в Telegram.',
+  },
+  be: {
+    where: 'Дзе слухаць', fill: 'Пазначце тэлефон, Telegram або пошту.',
+    phone: 'Тэлефон', email: 'Пошта', sending: 'Адпраўляем…', submit: 'Адправіць заяўку',
+    fail: 'Не атрымалася адправіць. Напішыце на ' + BOOKING_EMAIL + ' або Дзмітрыю ў Telegram.',
+  },
+  en: {
+    where: 'Where to listen to', fill: 'Enter a phone, Telegram or email.',
+    phone: 'Phone', email: 'Email', sending: 'Sending…', submit: 'Send request',
+    fail: 'Could not send. Write to ' + BOOKING_EMAIL + ' or to Dmitriy on Telegram.',
+  },
 };
+const T = TEXTS[document.documentElement.lang] || TEXTS.ru;
 
-// Переключатель RU/EN: запоминаем выбор — автоопределение по языку браузера больше не вмешивается
+// Переключатель BY/RU/EN: запоминаем выбор — автоопределение по языку браузера больше не вмешивается
 document.querySelectorAll('[data-lang]').forEach((link) => {
   link.addEventListener('click', () => {
     try { localStorage.setItem('lang', link.dataset.lang); } catch (err) { /* приватный режим */ }

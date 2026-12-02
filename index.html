@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Английская версия — en/index.html, зеркало этой страницы: общие правки вносить в обе. -->
+  <!-- Английская версия — en/index.html, беларуская — be/index.html: зеркала этой страницы, общие правки вносить во все три. -->
   <script>
-    // Язык: сохранённый выбор (переключатель RU/EN) → иначе основной язык браузера.
-    // Русский основной — остаёмся здесь, остальные — на английскую. Ботов не перенаправляем.
+    // Язык: сохранённый выбор (переключатель BY/RU/EN) → иначе регион и язык системы:
+    // беларуский язык системы или часовой пояс Минска — беларуская, русский — русская, остальные — английская.
+    // Ботов не перенаправляем. Та же логика — во всех трёх версиях (/, /be/, /en/).
     (function () {
-      var saved = null;
+      var saved = null, tz = '';
       try { saved = localStorage.getItem('lang'); } catch (e) {}
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
       var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-      var want = saved || (first.indexOf('ru') === 0 ? 'ru' : 'en');
-      if (want === 'en' && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace('en/' + location.hash);
+      var want = saved || (first.indexOf('be') === 0 || tz === 'Europe/Minsk' ? 'be' : first.indexOf('ru') === 0 ? 'ru' : 'en');
+      var go = { be: 'be/', en: 'en/' }[want === 'be' || want === 'ru' ? want : 'en'];
+      if (go && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace(go + location.hash);
     })();
   </script>
   <title>Vic Torr — постпанк · альтернатива · рок</title>
@@ -21,6 +24,7 @@
 
   <link rel="canonical" href="https://www.vic-torr.com/">
   <link rel="alternate" hreflang="ru" href="https://www.vic-torr.com/">
+  <link rel="alternate" hreflang="be" href="https://www.vic-torr.com/be/">
   <link rel="alternate" hreflang="en" href="https://www.vic-torr.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://www.vic-torr.com/en/">
 
@@ -31,6 +35,8 @@
   <meta property="og:description" content="пишу песни, под которые хочется жить. Постпанк · альтернатива · рок, под который танцуют.">
   <meta property="og:image" content="https://www.vic-torr.com/images/vic-hero-mono.webp">
   <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="be_BY">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon/favicon.ico" sizes="any">
@@ -89,6 +95,7 @@
         <span class="nav__text">Контакты</span>
       </a>
       <div class="lang" role="group" aria-label="Язык">
+        <a class="lang__link" href="be/" hreflang="be" lang="be" data-lang="be" aria-label="Беларуская версія">BY</a>
         <a class="lang__link is-current" href="./" hreflang="ru" data-lang="ru" aria-current="page" aria-label="Русская версия">RU</a>
         <a class="lang__link" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
       </div>
@@ -101,18 +108,18 @@
       <div class="eyebrow"><span class="mark"></span><span>01 — слушать</span></div>
       <div class="releases">
         <article class="release">
-          <!-- Обложка нажимается как кнопка «Пресейв»; для клавиатуры и скринридеров её дублирует кнопка.
-               До релиза прямых ссылок на площадки нет — без data-listen, сразу на ссылку лейбла.
-               data-release-link — только для счётчика (main.js) -->
-          <a class="cover release__cover" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-release-link="pod-mesyatsem" tabindex="-1" aria-hidden="true">
+          <!-- Обложка нажимается как кнопка «Слушать»; для клавиатуры и скринридеров её дублирует кнопка.
+               Группы в #pick для трека пока нет — data-listen считает клик, а ведёт href (ссылка лейбла со всеми площадками).
+               Пресейв нового релиза: data-release-link вместо data-listen (цель presave_click в main.js) -->
+          <a class="cover release__cover" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-listen="pod-mesyatsem" tabindex="-1" aria-hidden="true">
             <img src="images/cover-pod-mesyatsem.webp" alt="Обложка сингла «Под месяцем стальным»" width="1200" height="1200">
-            <div class="release__badge"><span class="mark"></span><span>пресейв открыт</span></div>
+            <div class="release__badge"><span class="mark"></span><span>уже вышел</span></div>
           </a>
           <div class="release__meta">
             <h2 class="release__title">Под месяцем стальным</h2>
             <div class="release__type">сингл</div>
           </div>
-          <a class="btn btn--yellow" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-release-link="pod-mesyatsem">Пресейв</a>
+          <a class="btn btn--yellow" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-listen="pod-mesyatsem">Слушать</a>
         </article>
 
         <!-- data-listen открывает pop-up #pick с прямыми ссылками на трек; без JS работает href -->

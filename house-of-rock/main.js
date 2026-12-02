@@ -3,7 +3,7 @@
 
 document.documentElement.classList.add('js');
 
-// Переключатель RU/EN: запоминаем выбор (тот же ключ, что на главной)
+// Переключатель RU/EN/中文: запоминаем выбор (тот же ключ, что на главной)
 document.querySelectorAll('[data-lang]').forEach(function (link) {
   link.addEventListener('click', function () {
     try { localStorage.setItem('lang', link.dataset.lang); } catch (err) { /* приватный режим */ }

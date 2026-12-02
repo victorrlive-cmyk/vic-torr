@@ -154,12 +154,24 @@ html { scroll-padding-top: 72px; }
 .hor-nav__link:hover, .hor-nav__link.is-active { color: var(--text); }
 .hor-nav__link.is-active::after { transform: scaleX(1); }
 .hor-nav__link:focus-visible { outline-offset: -2px; }
-/* Переключатель RU/EN (стили .lang — в общем ../style.css). До 640px меню тесное:
-   показываем только язык, на который переключаемся */
+/* Переключатель RU/EN/中文 (стили .lang — в общем ../style.css). До 640px меню тесное:
+   показываем только языки, на которые переключаемся */
 @media (max-width: 639px) {
   .hor-nav__in { gap: 10px; }
   .hor-nav .lang__link.is-current { display: none; }
 }
+
+/* ---------- Китайская версия (zh/) ----------
+   В Fira нет иероглифов: латиница остаётся Fira, иероглифы — из системного шрифта.
+   Курсив, капс-разрядка и сжатый интерлиньяж иероглифам не подходят — заголовки прямые, строки свободнее */
+html:lang(zh) {
+  --cond: 'Fira Sans Extra Condensed', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+  --sans: 'Fira Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+}
+:lang(zh) .hor-program__title, :lang(zh) .hor-head__title { font-style: normal; line-height: 1.1; }
+:lang(zh) .hor-nav__more, :lang(zh) .hor-nav__link, :lang(zh) .hor-head__kind,
+:lang(zh) .hor-contacts__label, :lang(zh) .hor-setlist__head, :lang(zh) .hor-label { letter-spacing: .08em; }
+:lang(zh) .hor-hero__sub { max-width: none; }
 
 /* ---------- 1. Первый экран (мобильный: текст, под ним видео) ---------- */
 .hor-hero { --h1: clamp(72px, 10vw, 140px); padding-top: 24px; padding-bottom: 8px; }

@@ -6,14 +6,17 @@
   <!-- Английская версия главной. Зеркало /index.html: любые общие правки — в обе версии.
        Ассеты общие, пути через ../ ; favicon и manifest — абсолютные. -->
   <script>
-    // Язык: сохранённый выбор (переключатель RU/EN) → иначе основной язык браузера.
-    // Русский основной — на русскую версию, остальные — английская. Ботов не перенаправляем.
+    // Язык: сохранённый выбор (переключатель BY/RU/EN) → иначе регион и язык системы:
+    // беларуский язык системы или часовой пояс Минска — беларуская, русский — русская, остальные — английская.
+    // Ботов не перенаправляем. Та же логика — во всех трёх версиях (/, /be/, /en/).
     (function () {
-      var saved = null;
+      var saved = null, tz = '';
       try { saved = localStorage.getItem('lang'); } catch (e) {}
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
       var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-      var want = saved || (first.indexOf('ru') === 0 ? 'ru' : 'en');
-      if (want === 'ru' && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace('../' + location.hash);
+      var want = saved || (first.indexOf('be') === 0 || tz === 'Europe/Minsk' ? 'be' : first.indexOf('ru') === 0 ? 'ru' : 'en');
+      var go = { ru: '../', be: '../be/' }[want === 'be' || want === 'ru' ? want : 'en'];
+      if (go && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace(go + location.hash);
     })();
   </script>
   <title>Vic Torr — post-punk · alternative · rock</title>
@@ -22,6 +25,7 @@
 
   <link rel="canonical" href="https://www.vic-torr.com/en/">
   <link rel="alternate" hreflang="ru" href="https://www.vic-torr.com/">
+  <link rel="alternate" hreflang="be" href="https://www.vic-torr.com/be/">
   <link rel="alternate" hreflang="en" href="https://www.vic-torr.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://www.vic-torr.com/en/">
 
@@ -33,6 +37,7 @@
   <meta property="og:image" content="https://www.vic-torr.com/images/vic-hero-mono.webp">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="be_BY">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon/favicon.ico" sizes="any">
@@ -89,6 +94,7 @@
         <span class="nav__text">Contacts</span>
       </a>
       <div class="lang" role="group" aria-label="Language">
+        <a class="lang__link" href="../be/" hreflang="be" lang="be" data-lang="be" aria-label="Беларуская версія">BY</a>
         <a class="lang__link" href="../" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русская версия">RU</a>
         <a class="lang__link is-current" href="./" hreflang="en" data-lang="en" aria-current="page" aria-label="English version">EN</a>
       </div>
@@ -101,16 +107,16 @@
       <div class="eyebrow"><span class="mark"></span><span>01 — listen</span></div>
       <div class="releases">
         <article class="release">
-          <!-- До релиза — пресейв, сразу на ссылку лейбла (data-release-link — только для счётчика) -->
-          <a class="cover release__cover" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-release-link="pod-mesyatsem" tabindex="-1" aria-hidden="true">
+          <!-- Трек вышел: группы в #pick пока нет — data-listen считает клик, ведёт href (ссылка лейбла) -->
+          <a class="cover release__cover" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-listen="pod-mesyatsem" tabindex="-1" aria-hidden="true">
             <img src="../images/cover-pod-mesyatsem.webp" alt="Cover of the single «Под месяцем стальным»" width="1200" height="1200">
-            <div class="release__badge"><span class="mark"></span><span>pre-save is open</span></div>
+            <div class="release__badge"><span class="mark"></span><span>out now</span></div>
           </a>
           <div class="release__meta">
             <h2 class="release__title">Под месяцем стальным</h2>
             <div class="release__type">single</div>
           </div>
-          <a class="btn btn--yellow" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-release-link="pod-mesyatsem">Pre-save</a>
+          <a class="btn btn--yellow" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-listen="pod-mesyatsem">Listen</a>
         </article>
 
         <!-- data-listen открывает pop-up #pick с прямыми ссылками на трек; без JS работает href -->
