@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Английская версия — en/index.html, беларуская — be/index.html: зеркала этой страницы, общие правки вносить во все три. -->
+  <!-- Английская версия — en/index.html, беларуская — be/index.html, китайская — zh/index.html: зеркала этой страницы, общие правки вносить во все. -->
   <script>
-    // Язык: сохранённый выбор (переключатель BY/RU/EN) → иначе регион и язык системы:
-    // беларуский язык системы или часовой пояс Минска — беларуская, русский — русская, остальные — английская.
-    // Ботов не перенаправляем. Та же логика — во всех трёх версиях (/, /be/, /en/).
+    // Язык: сохранённый выбор (переключатель BY/RU/EN/中文) → иначе язык и регион системы:
+    // китайский язык системы — китайская; беларуский язык или часовой пояс Минска — беларуская;
+    // русский — русская; остальные — английская. Ботов не перенаправляем.
+    // Та же логика — во всех четырёх версиях (/, /be/, /en/, /zh/).
     (function () {
       var saved = null, tz = '';
       try { saved = localStorage.getItem('lang'); } catch (e) {}
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
       var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-      var want = saved || (first.indexOf('be') === 0 || tz === 'Europe/Minsk' ? 'be' : first.indexOf('ru') === 0 ? 'ru' : 'en');
-      var go = { be: 'be/', en: 'en/' }[want === 'be' || want === 'ru' ? want : 'en'];
+      var want = saved || (first.indexOf('zh') === 0 ? 'zh' : first.indexOf('be') === 0 || tz === 'Europe/Minsk' ? 'be' : first.indexOf('ru') === 0 ? 'ru' : 'en');
+      if (!/^(ru|be|en|zh)$/.test(want)) want = 'en';
+      var go = { be: 'be/', en: 'en/', zh: 'zh/' }[want];
       if (go && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace(go + location.hash);
     })();
   </script>
@@ -26,6 +28,7 @@
   <link rel="alternate" hreflang="ru" href="https://www.vic-torr.com/">
   <link rel="alternate" hreflang="be" href="https://www.vic-torr.com/be/">
   <link rel="alternate" hreflang="en" href="https://www.vic-torr.com/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.vic-torr.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://www.vic-torr.com/en/">
 
   <meta property="og:type" content="website">
@@ -98,6 +101,7 @@
         <a class="lang__link" href="be/" hreflang="be" lang="be" data-lang="be" aria-label="Беларуская версія">BY</a>
         <a class="lang__link is-current" href="./" hreflang="ru" data-lang="ru" aria-current="page" aria-label="Русская версия">RU</a>
         <a class="lang__link" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+        <a class="lang__link" href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-label="中文版">中文</a>
       </div>
     </div>
   </nav>

@@ -162,12 +162,8 @@ html { scroll-padding-top: 72px; }
 }
 
 /* ---------- Китайская версия (zh/) ----------
-   В Fira нет иероглифов: латиница остаётся Fira, иероглифы — из системного шрифта.
+   Шрифты с иероглифами — html:lang(zh) в общем ../style.css.
    Курсив, капс-разрядка и сжатый интерлиньяж иероглифам не подходят — заголовки прямые, строки свободнее */
-html:lang(zh) {
-  --cond: 'Fira Sans Extra Condensed', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
-  --sans: 'Fira Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
-}
 :lang(zh) .hor-program__title, :lang(zh) .hor-head__title { font-style: normal; line-height: 1.1; }
 :lang(zh) .hor-nav__more, :lang(zh) .hor-nav__link, :lang(zh) .hor-head__kind,
 :lang(zh) .hor-contacts__label, :lang(zh) .hor-setlist__head, :lang(zh) .hor-label { letter-spacing: .08em; }

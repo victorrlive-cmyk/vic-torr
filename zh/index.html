@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Китайская (упрощённая) версия главной. Зеркало /index.html (и /be/, /en/): общие правки — во все версии.
+       Ассеты общие, пути через ../ ; favicon и manifest — абсолютные.
+       Иероглифов в Fira нет — шрифты с системным фолбэком задаёт html:lang(zh) в ../style.css -->
+  <script>
+    // Язык: сохранённый выбор (переключатель BY/RU/EN/中文) → иначе язык и регион системы:
+    // китайский язык системы — китайская; беларуский язык или часовой пояс Минска — беларуская;
+    // русский — русская; остальные — английская. Ботов не перенаправляем.
+    // Та же логика — во всех четырёх версиях (/, /be/, /en/, /zh/).
+    (function () {
+      var saved = null, tz = '';
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      var want = saved || (first.indexOf('zh') === 0 ? 'zh' : first.indexOf('be') === 0 || tz === 'Europe/Minsk' ? 'be' : first.indexOf('ru') === 0 ? 'ru' : 'en');
+      if (!/^(ru|be|en|zh)$/.test(want)) want = 'en';
+      var go = { ru: '../', be: '../be/', en: '../en/' }[want];
+      if (go && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace(go + location.hash);
+    })();
+  </script>
+  <title>Vic Torr — 后朋克 · 另类 · 摇滚</title>
+  <meta name="description" content="Vic Torr — 我写让人想好好活着的歌。后朋克 · 另类 · 能让人跳舞的摇滚。Minsk · Edinburgh · Moscow.">
+  <meta name="theme-color" content="#111111">
+
+  <link rel="canonical" href="https://www.vic-torr.com/zh/">
+  <link rel="alternate" hreflang="ru" href="https://www.vic-torr.com/">
+  <link rel="alternate" hreflang="be" href="https://www.vic-torr.com/be/">
+  <link rel="alternate" hreflang="en" href="https://www.vic-torr.com/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.vic-torr.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://www.vic-torr.com/en/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.vic-torr.com/zh/">
+  <meta property="og:site_name" content="Vic Torr">
+  <meta property="og:title" content="Vic Torr">
+  <meta property="og:description" content="我写让人想好好活着的歌。后朋克 · 另类 · 能让人跳舞的摇滚。">
+  <meta property="og:image" content="https://www.vic-torr.com/images/vic-hero-mono.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="be_BY">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon/favicon-32.png">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/favicon/site.webmanifest">
+
+      <link rel="stylesheet" href="../style.css">
+
+  <!-- Яндекс Метрика: тот же счётчик, что и на русской версии (см. /index.html) -->
+  <script>
+    window.YM_ID = 113827995;
+    if (window.YM_ID) {
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + window.YM_ID, 'ym');
+      ym(window.YM_ID, 'init', { ssr: true, webvisor: true, clickmap: true, trackLinks: true, accurateTrackBounce: true });
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 1. Первый экран -->
+  <header class="hero">
+    <div class="hero__photo" aria-hidden="true"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__side" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="hero__cities"><span class="mark"></span><span>Minsk · Edinburgh · Moscow</span></p>
+      <h1 class="hero__logo"><img src="../images/logo-yellow.svg" alt="Vic Torr"></h1>
+      <p class="hero__punch">我写让人想好好活着的歌</p>
+      <p class="hero__genre">后朋克 · 另类 · 能让人跳舞的摇滚</p>
+      <div class="hero__btns">
+        <a class="btn btn--yellow" href="#platforms" data-scroll-to="platforms">收听</a>
+        <a class="btn btn--ghost" href="https://t.me/vic_torr_808" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Липкое меню + переключатель языка (выбор запоминается в main.js) -->
+  <nav class="nav" aria-label="栏目">
+    <div class="nav__in">
+      <a class="nav__link" href="#listen">音乐</a>
+      <a class="nav__link" href="#reels">视频</a>
+      <a class="nav__link" href="#live">Live</a>
+      <a class="nav__link" href="#diary">日记</a>
+      <a class="nav__link" href="#about">关于我</a>
+      <a class="nav__link nav__link--contacts" href="#contacts" aria-label="联系方式">
+        <svg class="nav__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+        <span class="nav__text">联系</span>
+      </a>
+      <div class="lang" role="group" aria-label="语言">
+        <a class="lang__link" href="../be/" hreflang="be" lang="be" data-lang="be" aria-label="Беларуская версія">BY</a>
+        <a class="lang__link" href="../" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русская версия">RU</a>
+        <a class="lang__link" href="../en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+        <a class="lang__link is-current" href="./" hreflang="zh-Hans" data-lang="zh" aria-current="page" aria-label="中文版">中文</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 2. 01 — listen -->
+    <section id="listen" class="wrap listen">
+      <div class="eyebrow"><span class="mark"></span><span>01 — 收听</span></div>
+      <div class="releases">
+        <article class="release">
+          <!-- Трек вышел: группы в #pick пока нет — data-listen считает клик, ведёт href (ссылка лейбла) -->
+          <a class="cover release__cover" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-listen="pod-mesyatsem" tabindex="-1" aria-hidden="true">
+            <img src="../images/cover-pod-mesyatsem.webp" alt="单曲《Под месяцем стальным》封面" width="1200" height="1200">
+            <div class="release__badge"><span class="mark"></span><span>已发行</span></div>
+          </a>
+          <div class="release__meta">
+            <h2 class="release__title">Под месяцем стальным</h2>
+            <div class="release__type">单曲</div>
+          </div>
+          <a class="btn btn--yellow" href="https://link.1mp.ru/vtms" target="_blank" rel="noopener" data-listen="pod-mesyatsem">收听</a>
+        </article>
+
+        <!-- data-listen открывает pop-up #pick с прямыми ссылками на трек; без JS работает href -->
+        <div class="catalog">
+          <a class="tile" href="https://link.1mp.ru/potr" target="_blank" rel="noopener" data-listen="poteryat">
+            <div class="cover"><img src="../images/cover-poteryat.webp" alt="" width="1200" height="1200" loading="lazy"></div>
+            <div class="tile__title">Потерять</div>
+            <div class="tile__type">单曲</div>
+          </a>
+          <a class="tile" href="https://link.1mp.ru/knsv" target="_blank" rel="noopener" data-listen="koni">
+            <div class="cover"><img src="../images/cover-koni.webp" alt="" width="1200" height="1200" loading="lazy"></div>
+            <div class="tile__title">Кони</div>
+            <div class="tile__type">单曲</div>
+          </a>
+          <a class="tile" href="http://link.1mp.ru/vtnp" target="_blank" rel="noopener" data-listen="ne-pyanitsa">
+            <div class="cover"><img src="../images/cover-ne-pyanitsa.webp" alt="" width="1200" height="1200" loading="lazy"></div>
+            <div class="tile__title">Не пьяница</div>
+            <div class="tile__type">单曲</div>
+          </a>
+          <a class="tile" href="http://link.1mp.ru/vctb" target="_blank" rel="noopener" data-listen="dubai">
+            <div class="cover"><img src="../images/cover-dubai.webp" alt="" width="1200" height="1200" loading="lazy"></div>
+            <div class="tile__title">Дубай</div>
+            <div class="tile__type">单曲</div>
+          </a>
+          <!-- Плиток всегда четыре (2×2). Новый релиз — новая плитка первой, последняя плитка уходит строкой в «Earlier» -->
+          <div class="archive">
+            <div class="archive__label">更早</div>
+            <a class="archive__row" href="https://link.1mp.ru/vtng" target="_blank" rel="noopener" data-listen="ne-geroy">
+              <img class="archive__cover" src="../images/cover-ne-geroy.webp" alt="" width="1200" height="1200" loading="lazy">
+              <span class="archive__title">Не герой</span>
+              <span class="archive__type">单曲</span>
+            </a>
+            <a class="archive__row" href="https://music.yandex.ru/album/36832441/track/139671926" target="_blank" rel="noopener" data-listen="muzyka">
+              <img class="archive__cover" src="../images/cover-muzyka.webp" alt="" width="1200" height="1200" loading="lazy">
+              <span class="archive__title">Музыка</span>
+              <span class="archive__type">单曲</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Видео к песням: вертикальные. Новый ролик — ещё одна .reel в .reels__row -->
+      <div id="reels" class="reels">
+        <div class="reels__head reveal">
+          <h2 class="reels__title">观看</h2>
+          <p class="reels__sub">歌曲短视频——看完到你常用的音乐平台听完整版。</p>
+        </div>
+        <div class="reels__row">
+          <figure class="reel reveal">
+            <div class="video video--vertical">
+              <video controls playsinline preload="none" poster="../media/koni-kitchen-strobe-poster.jpg">
+                <source src="../media/koni-kitchen-strobe.mp4" type="video/mp4">
+              </video>
+              <span class="video__tag" aria-hidden="true"><span class="mark"></span>已发行</span>
+              <button type="button" class="video__play" aria-label="观看：Кони" hidden></button>
+            </div>
+            <figcaption class="reel__cap">
+              <span class="reel__title">Кони</span>
+              <span class="reel__note">单曲 · 已上线各大平台</span>
+            </figcaption>
+            <a class="btn btn--line" href="https://link.1mp.ru/knsv" target="_blank" rel="noopener" data-listen="koni">收听《Кони》</a>
+          </figure>
+          <figure class="reel reveal">
+            <div class="video video--vertical">
+              <video controls playsinline preload="none" poster="../media/poteryat-teaser-poster.jpg">
+                <source src="../media/poteryat-teaser.mp4" type="video/mp4">
+              </video>
+              <span class="video__tag" aria-hidden="true"><span class="mark"></span>已发行</span>
+              <button type="button" class="video__play" aria-label="观看：Потерять" hidden></button>
+            </div>
+            <figcaption class="reel__cap">
+              <span class="reel__title">Потерять</span>
+              <span class="reel__note">新单曲 · 已上线各大平台</span>
+            </figcaption>
+            <a class="btn btn--line" href="https://link.1mp.ru/potr" target="_blank" rel="noopener" data-listen="poteryat">收听《Потерять》</a>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 3. Listen on streaming -->
+      <div id="platforms" class="platforms">
+        <div class="platforms__head">
+          <h2 class="platforms__title">在音乐平台收听<span class="mark"></span></h2>
+          <p class="platforms__sub">选择你常用的平台——Vic Torr 的全部音乐都在那里。</p>
+        </div>
+        <div class="platforms__grid">
+          <a class="platform" href="https://music.apple.com/ru/artist/vic-torr/1812423510" target="_blank" rel="noopener" aria-label="Apple Music"><img src="../images/logo-apple-music.svg" alt=""></a>
+          <a class="platform" href="https://zvuk.com/artist/212249377" target="_blank" rel="noopener" aria-label="Zvuk"><img src="../images/logo-zvuk.svg" alt=""></a>
+          <a class="platform" href="https://music.mts.ru/artist/14641074" target="_blank" rel="noopener" aria-label="KION Music"><img src="../images/logo-kion.svg" alt=""></a>
+          <a class="platform" href="https://vk.ru/artist/victorr" target="_blank" rel="noopener" aria-label="VK Music"><img src="../images/logo-vk.svg" alt=""></a>
+          <a class="platform" href="https://music.yandex.com/artist/14641074" target="_blank" rel="noopener" aria-label="Yandex Music"><img src="../images/logo-yandex-music.svg" alt=""></a>
+          <a class="platform" href="https://open.spotify.com/artist/14MVZPlVW6Degg2ysmU5Xh" target="_blank" rel="noopener" aria-label="Spotify"><img src="../images/logo-spotify.svg" alt=""></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 02 — live show -->
+    <section id="live" class="live">
+      <div class="wrap">
+        <div class="eyebrow"><span class="mark"></span><span>02 — live show</span></div>
+        <h2 class="h2 live__title">一个人的高科技乐团</h2>
+
+        <div class="live__grid">
+          <div class="video">
+            <video controls playsinline preload="none" poster="../media/vic-torr-live-show-poster.jpg">
+              <source src="../media/vic-torr-live-show.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="video__play" aria-label="观看 Live Show" hidden></button>
+          </div>
+
+          <div class="live__text">
+            <p class="live__lead">人声、吉他、两台键盘、笔记本电脑、脚踏开关。现场音序在台上一层一层实时录制——整场演出从零开始即时生成。观众头顶上方，是空中剧团“Летающие люди”。</p>
+            <p class="live__big live__big--spaced">从寂静与黑暗中开始，以管弦乐和空中剧团收尾。</p>
+            <p class="live__big">一双手奏完的现场。转瞬即逝、不会重来的时刻——意义正在于此。 <span class="feel">FEEL ALIVE</span></p>
+          </div>
+        </div>
+
+        <div id="booking" class="booking">
+          <div class="booking__row">
+            <button type="button" class="btn btn--yellow" id="booking-toggle" aria-expanded="false" aria-controls="booking-form">Booking</button>
+            <a class="btn btn--line" href="../docs/Vic_Torr_EPK_v14_Dmitriy_light.pdf" target="_blank" rel="noopener">EPK · PDF</a>
+            <a class="btn btn--line" href="../docs/Vic_Torr_Technical_Rider_RU.pdf" target="_blank" rel="noopener">技术需求 · PDF</a>
+            <a class="btn btn--line" href="https://t.me/dgugu" target="_blank" rel="noopener">联系经纪人</a>
+          </div>
+          <p class="note">演出预约与技术需求——Dmitriy Guguchkin</p>
+
+          <form class="form" id="booking-form" novalidate hidden>
+            <div class="form__head">
+              <div class="form__title">演出预约</div>
+              <p class="form__hint">请至少留下一种联系方式。请求会同时发送给 Vic Torr 和 Dmitriy。</p>
+            </div>
+            <div class="form__fields">
+              <label class="field"><span class="field__label">电话</span><input class="ym-disable-keys" name="phone" type="tel" autocomplete="tel" placeholder="+86 138 0000 0000"></label>
+              <label class="field"><span class="field__label">Telegram</span><input class="ym-disable-keys" name="telegram" type="text" autocomplete="off" placeholder="@username"></label>
+              <label class="field"><span class="field__label">邮箱</span><input class="ym-disable-keys" name="email" type="email" autocomplete="email" placeholder="name@mail.com"></label>
+            </div>
+            <label class="field"><span class="field__label">留言</span><textarea class="ym-disable-keys" name="message" rows="4" placeholder="城市、日期、场地、演出形式"></textarea></label>
+            <p class="form__error" role="alert" hidden></p>
+            <div class="form__foot">
+              <button type="submit" class="form__submit">发送请求</button>
+              <span class="note">或直接联系： <a href="mailto:vic.torr.live@gmail.com">vic.torr.live@gmail.com</a></span>
+            </div>
+          </form>
+          <div class="sent" id="booking-sent" role="status" hidden>请求已发送，我们会在一天内回复。</div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="dates-label">近期演出</div>
+        <div class="dates-empty">
+          <div class="dates-empty__text">
+            <p class="dates-empty__title">近期演出日期在 Telegram 公布</p>
+            <p class="dates-empty__sub">那里总是最先发布。</p>
+          </div>
+          <a class="btn btn--ghost" href="https://t.me/vic_torr_808" target="_blank" rel="noopener">抢先知道</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 03 — my diary -->
+    <section id="diary" class="diary">
+      <div class="wrap diary__inner">
+        <div class="diary__col">
+          <div class="eyebrow"><span class="mark"></span><span>03 — 保持联系</span></div>
+          <h2 class="h2 diary__title">我的日记</h2>
+          <p class="diary__lead">这里有想法、草稿、愤怒、温柔，以及发不到动态里的一切</p>
+        </div>
+        <div class="diary__col diary__col--cta">
+          <ul class="perks">
+            <li>抢先获取演出日期</li>
+            <li>新歌发布提醒</li>
+            <li>供 DJ、混音与合作使用的分轨</li>
+          </ul>
+          <a class="btn btn--yellow" href="https://t.me/vic_torr_808" target="_blank" rel="noopener">打开 Telegram</a>
+          <p class="diary__legal">订阅不会把你的信息提供给第三方—— <a href="#privacy" data-privacy>隐私政策</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 04 — about -->
+    <section id="about" class="wrap section">
+      <div class="eyebrow"><span class="mark"></span><span>04 — 关于这个人</span></div>
+      <p class="bio">Vic Torr 创作后朋克与另类音乐，并现场演奏。他的经历包括：中国 50 城巡演（为 R3hab 暖场）、英国巡演、阿姆斯特丹舞曲节（ADE）、冰球世锦赛现场演出，以及为 15 个 viju+ 电视频道创作全部音乐与声音设计。舞台上的一切都实时搭建——不用伴奏带，也不用 AI。</p>
+      <div class="awards">
+        <div class="award"><div class="award__fact">50 城</div><div class="award__note">中国巡演，为 R3hab 暖场</div></div>
+        <div class="award"><div class="award__fact">UK</div><div class="award__note">爱丁堡 · 格拉斯哥 · 邓迪</div></div>
+        <div class="award"><div class="award__fact">ADE</div><div class="award__note">Amsterdam Dance Event</div></div>
+        <div class="award"><div class="award__fact">年度突破</div><div class="award__note">“年度之歌”（Pesnya Goda）</div></div>
+        <div class="award"><div class="award__fact">决赛选手</div><div class="award__note">LIRA · Must Be the Music · 欧洲歌唱大赛国家选拔赛</div></div>
+        <div class="award"><div class="award__fact">冰球世锦赛</div><div class="award__note">Vic Torr + ROSTANY 一小时现场演出</div></div>
+        <div class="award"><div class="award__fact"><span>viju</span> 电视频道</div><div class="award__note">为 VIASAT 旗下 15 个 viju 频道创作原创音乐</div></div>
+        <div class="award"><div class="award__fact">SberPrime</div><div class="award__note">序曲《花与海啸》——为活动量身创作的音乐</div></div>
+      </div>
+      <p class="about__quote" lang="en">“I don’t make music — I create soundscapes.”</p>
+    </section>
+
+    <!-- 7. 05 — contacts -->
+    <section id="contacts" class="wrap section">
+      <div class="eyebrow"><span class="mark"></span><span>05 — 联系方式</span></div>
+      <ul class="contacts">
+        <li class="contacts__row">
+          <span class="contacts__label">邮箱</span>
+          <a class="contacts__value" href="mailto:vic.torr.live@gmail.com">vic.torr.live@gmail.com</a>
+        </li>
+        <li class="contacts__row">
+          <span class="contacts__label">经纪人</span>
+          <span class="contacts__value contacts__value--text">Dmitriy Guguchkin</span>
+        </li>
+        <li class="contacts__row">
+          <span class="contacts__label">电话</span>
+          <a class="contacts__value" href="tel:+79166952256">+7&nbsp;(916)&nbsp;695-22-56</a>
+        </li>
+        <li class="contacts__row">
+          <span class="contacts__label">Telegram</span>
+          <a class="contacts__value" href="https://t.me/dgugu" target="_blank" rel="noopener">@dgugu</a>
+        </li>
+      </ul>
+      <div class="divider"></div>
+
+      <!-- 9. Подвал -->
+      <footer class="footer">
+        <div class="footer__brand">
+          <img src="../images/logo-yellow.svg" alt="Vic Torr">
+          <div class="socials">
+            <a class="social" href="https://www.instagram.com/vic_torr_live/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+            </a>
+            <a class="social" href="https://t.me/vic_torr_808" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M21.9 3.6 2.6 11.2c-.8.3-.8 1.4 0 1.7l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.3l2.4-3 4.5 3.3c.6.4 1.5.1 1.7-.7l3.6-14.5c.2-.9-.7-1.6-1.5-1.3Zm-3 3.7-8.4 7.1c-.2.2-.3.4-.3.6l-.3 2.4-1.2-3.6 10-6.7c.3-.2.6.2.2.5Z" fill="currentColor"></path></svg>
+            </a>
+            <a class="social" href="https://www.youtube.com/@vic_torr" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="5.2" width="20" height="13.6" rx="4.2" fill="currentColor"></rect><path d="M10.2 8.9 15.8 12l-5.6 3.1V8.9Z" fill="#111111"></path></svg>
+            </a>
+            <a class="social" href="https://vk.com/vic_torr_808" target="_blank" rel="noopener" aria-label="VK">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.2" fill="currentColor"></rect><text x="12" y="16.3" text-anchor="middle" fill="#111111" font-family="'Fira Sans Extra Condensed'" font-weight="900" font-size="11.4" letter-spacing=".3">VK</text></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer__info">
+          <div>演出预约：<a href="mailto:vic.torr.live@gmail.com">vic.torr.live@gmail.com</a></div>
+          <div>© 2026 Vic Torr · <a href="#privacy" data-privacy>隐私政策</a></div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Pop-up «Where to listen»: группы .pick__release — те же, что в /index.html -->
+  <dialog class="privacy pick" id="pick" aria-label="在哪里收听">
+    <div class="privacy__body pick__body">
+      <button type="button" class="privacy__close" data-pick-close aria-label="关闭">×</button>
+      <div class="pick__release" data-release="poteryat" data-title="Потерять" hidden>
+        <div class="pick__head">
+          <img class="pick__cover" src="../images/cover-poteryat.webp" alt="" width="1200" height="1200" loading="lazy">
+          <div class="pick__meta"><p class="pick__kind">收听</p><h2 class="pick__title">Потерять</h2></div>
+        </div>
+        <div class="platforms__grid pick__grid">
+          <a class="platform" href="https://music.apple.com/ru/album/6825807786" target="_blank" rel="noopener" aria-label="Apple Music"><img src="../images/logo-apple-music.svg" alt=""></a>
+          <a class="platform" href="https://zvuk.com/artist/212249377" target="_blank" rel="noopener" aria-label="Zvuk"><img src="../images/logo-zvuk.svg" alt=""></a>
+          <a class="platform" href="https://music.mts.ru/album/44606964" target="_blank" rel="noopener" aria-label="KION Music"><img src="../images/logo-kion.svg" alt=""></a>
+          <a class="platform" href="https://music.vk.com/link/S0Q25" target="_blank" rel="noopener" aria-label="VK Music"><img src="../images/logo-vk.svg" alt=""></a>
+          <a class="platform" href="https://music.yandex.ru/album/44606964" target="_blank" rel="noopener" aria-label="Yandex Music"><img src="../images/logo-yandex-music.svg" alt=""></a>
+          <a class="platform" href="https://open.spotify.com/album/0ax2ub07dJIcmw4weSs3Ac" target="_blank" rel="noopener" aria-label="Spotify"><img src="../images/logo-spotify.svg" alt=""></a>
+        </div>
+      </div>
+      <div class="pick__release" data-release="koni" data-title="Кони" hidden>
+        <div class="pick__head">
+          <img class="pick__cover" src="../images/cover-koni.webp" alt="" width="1200" height="1200" loading="lazy">
+          <div class="pick__meta"><p class="pick__kind">收听</p><h2 class="pick__title">Кони</h2></div>
+        </div>
+        <div class="platforms__grid pick__grid">
+          <a class="platform" href="https://music.apple.com/ru/album/6800753357" target="_blank" rel="noopener" aria-label="Apple Music"><img src="../images/logo-apple-music.svg" alt=""></a>
+          <a class="platform" href="https://zvuk.com/track/185714094" target="_blank" rel="noopener" aria-label="Zvuk"><img src="../images/logo-zvuk.svg" alt=""></a>
+          <a class="platform" href="https://music.mts.ru/album/43514717" target="_blank" rel="noopener" aria-label="KION Music"><img src="../images/logo-kion.svg" alt=""></a>
+          <a class="platform" href="https://music.vk.com/link/ecydf" target="_blank" rel="noopener" aria-label="VK Music"><img src="../images/logo-vk.svg" alt=""></a>
+          <a class="platform" href="https://music.yandex.ru/album/43514717" target="_blank" rel="noopener" aria-label="Yandex Music"><img src="../images/logo-yandex-music.svg" alt=""></a>
+          <a class="platform" href="https://open.spotify.com/album/7zvwQUSXAOfjgCwXV9ALZY" target="_blank" rel="noopener" aria-label="Spotify"><img src="../images/logo-spotify.svg" alt=""></a>
+        </div>
+      </div>
+      <div class="pick__release" data-release="ne-pyanitsa" data-title="Не пьяница" hidden>
+        <div class="pick__head">
+          <img class="pick__cover" src="../images/cover-ne-pyanitsa.webp" alt="" width="1200" height="1200" loading="lazy">
+          <div class="pick__meta"><p class="pick__kind">收听</p><h2 class="pick__title">Не пьяница</h2></div>
+        </div>
+        <div class="platforms__grid pick__grid">
+          <a class="platform" href="https://music.apple.com/ru/album/1820949121" target="_blank" rel="noopener" aria-label="Apple Music"><img src="../images/logo-apple-music.svg" alt=""></a>
+          <a class="platform" href="https://zvuk.com/track/144602829" target="_blank" rel="noopener" aria-label="Zvuk"><img src="../images/logo-zvuk.svg" alt=""></a>
+          <a class="platform" href="https://music.mts.ru/album/37076889" target="_blank" rel="noopener" aria-label="KION Music"><img src="../images/logo-kion.svg" alt=""></a>
+          <a class="platform" href="https://music.vk.com/link/IRYPF" target="_blank" rel="noopener" aria-label="VK Music"><img src="../images/logo-vk.svg" alt=""></a>
+          <a class="platform" href="https://music.yandex.ru/album/37076889" target="_blank" rel="noopener" aria-label="Yandex Music"><img src="../images/logo-yandex-music.svg" alt=""></a>
+          <a class="platform" href="https://open.spotify.com/album/37i9ZLJMz7Ei7kqWXCgQ9e" target="_blank" rel="noopener" aria-label="Spotify"><img src="../images/logo-spotify.svg" alt=""></a>
+        </div>
+      </div>
+      <div class="pick__release" data-release="dubai" data-title="Дубай" hidden>
+        <div class="pick__head">
+          <img class="pick__cover" src="../images/cover-dubai.webp" alt="" width="1200" height="1200" loading="lazy">
+          <div class="pick__meta"><p class="pick__kind">收听</p><h2 class="pick__title">Дубай</h2></div>
+        </div>
+        <div class="platforms__grid pick__grid">
+          <a class="platform" href="https://music.apple.com/ru/album/1812472911" target="_blank" rel="noopener" aria-label="Apple Music"><img src="../images/logo-apple-music.svg" alt=""></a>
+          <a class="platform" href="https://zvuk.com/track/143996620" target="_blank" rel="noopener" aria-label="Zvuk"><img src="../images/logo-zvuk.svg" alt=""></a>
+          <a class="platform" href="https://music.mts.ru/album/36515357" target="_blank" rel="noopener" aria-label="KION Music"><img src="../images/logo-kion.svg" alt=""></a>
+          <a class="platform" href="https://music.vk.com/link/w9tJi" target="_blank" rel="noopener" aria-label="VK Music"><img src="../images/logo-vk.svg" alt=""></a>
+          <a class="platform" href="https://music.yandex.ru/album/36515357" target="_blank" rel="noopener" aria-label="Yandex Music"><img src="../images/logo-yandex-music.svg" alt=""></a>
+          <a class="platform" href="https://open.spotify.com/album/79qtLZgkZQWbhTki50a8hv" target="_blank" rel="noopener" aria-label="Spotify"><img src="../images/logo-spotify.svg" alt=""></a>
+        </div>
+      </div>
+      <div class="pick__release" data-release="ne-geroy" data-title="Не герой" hidden>
+        <div class="pick__head">
+          <img class="pick__cover" src="../images/cover-ne-geroy.webp" alt="" width="1200" height="1200" loading="lazy">
+          <div class="pick__meta"><p class="pick__kind">收听</p><h2 class="pick__title">Не герой</h2></div>
+        </div>
+        <div class="platforms__grid pick__grid">
+          <a class="platform" href="https://music.apple.com/ru/album/6793155204" target="_blank" rel="noopener" aria-label="Apple Music"><img src="../images/logo-apple-music.svg" alt=""></a>
+          <a class="platform" href="https://zvuk.com/track/184433578" target="_blank" rel="noopener" aria-label="Zvuk"><img src="../images/logo-zvuk.svg" alt=""></a>
+          <a class="platform" href="https://music.mts.ru/album/43180313" target="_blank" rel="noopener" aria-label="KION Music"><img src="../images/logo-kion.svg" alt=""></a>
+          <a class="platform" href="https://music.vk.com/link/icmq7" target="_blank" rel="noopener" aria-label="VK Music"><img src="../images/logo-vk.svg" alt=""></a>
+          <a class="platform" href="https://music.yandex.ru/album/43180313" target="_blank" rel="noopener" aria-label="Yandex Music"><img src="../images/logo-yandex-music.svg" alt=""></a>
+          <a class="platform" href="https://open.spotify.com/album/7F03FBX4ScoVaX7wdnb3yd" target="_blank" rel="noopener" aria-label="Spotify"><img src="../images/logo-spotify.svg" alt=""></a>
+        </div>
+      </div>
+      <div class="pick__release" data-release="muzyka" data-title="Музыка" hidden>
+        <div class="pick__head">
+          <img class="pick__cover" src="../images/cover-muzyka.webp" alt="" width="1200" height="1200" loading="lazy">
+          <div class="pick__meta"><p class="pick__kind">收听</p><h2 class="pick__title">Музыка</h2></div>
+        </div>
+        <div class="platforms__grid pick__grid">
+          <a class="platform" href="https://music.apple.com/ru/album/1816811294" target="_blank" rel="noopener" aria-label="Apple Music"><img src="../images/logo-apple-music.svg" alt=""></a>
+          <a class="platform" href="https://zvuk.com/track/144320716" target="_blank" rel="noopener" aria-label="Zvuk"><img src="../images/logo-zvuk.svg" alt=""></a>
+          <a class="platform" href="https://music.mts.ru/album/36832441" target="_blank" rel="noopener" aria-label="KION Music"><img src="../images/logo-kion.svg" alt=""></a>
+          <a class="platform" href="https://vk.ru/artist/victorr" target="_blank" rel="noopener" aria-label="VK Music"><img src="../images/logo-vk.svg" alt=""></a>
+          <a class="platform" href="https://music.yandex.ru/album/36832441/track/139671926" target="_blank" rel="noopener" aria-label="Yandex Music"><img src="../images/logo-yandex-music.svg" alt=""></a>
+          <a class="platform" href="https://open.spotify.com/track/0xQKmFVWhiz0DTBvCxkB2i" target="_blank" rel="noopener" aria-label="Spotify"><img src="../images/logo-spotify.svg" alt=""></a>
+        </div>
+      </div>
+      <p class="pick__sub">选择你常用的平台——歌曲会直接在那里打开。</p>
+    </div>
+  </dialog>
+
+  <!-- Privacy policy (открывается из ссылок data-privacy) — перевод русской версии -->
+  <dialog class="privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="privacy__body">
+      <button type="button" class="privacy__close" data-privacy-close aria-label="关闭">×</button>
+      <h2 class="h2 privacy__title" id="privacy-title">隐私政策</h2>
+      <p>本网站使用 Yandex Metrica 统计工具（Yandex LLC）：它收集匿名的访问与跳转统计——页面、来源、设备类型、大致位置——并为此使用 Cookie。为改进网站，该工具还会匿名记录页面上的操作——滚动、移动和点击（Webvisor）；您在表单中输入的文字不会被记录。您可以在浏览器设置中禁用 Cookie，网站仍可正常使用。</p>
+      <p>个人信息——电话号码、Telegram 用户名、电子邮箱地址和留言内容——仅在您主动通过 BOOKING 表单提交请求或直接联系我们时才会被处理。</p>
+      <p>这些信息仅用于与您联系、商讨演出或合作事宜。除法律规定的情形外，我们不会出售、公开或向第三方提供这些信息。请求通过 Telegram 和电子邮件传递。</p>
+      <p>提交表单即表示您同意为上述目的处理相关信息。信息的保存时间不超过答复及后续沟通所需的期限。</p>
+      <p>订阅 Telegram 频道在 Telegram 平台上完成——本网站不会接收或存储订阅者信息。</p>
+      <p>如需查询、修改或删除您的信息，请发送邮件至 <a href="mailto:vic.torr.live@gmail.com">vic.torr.live@gmail.com</a>.</p>
+    </div>
+  </dialog>
+
+  <script src="../main.js"></script>
+</body>
+</html>

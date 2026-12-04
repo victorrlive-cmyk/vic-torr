@@ -55,6 +55,18 @@
   --pad: clamp(20px, 3vw, 40px);
   --ease: 120ms ease;
 }
+/* Китайские версии (zh/ и house-of-rock/zh/): в Fira нет иероглифов — латиница остаётся Fira,
+   иероглифы берутся из системного шрифта */
+html:lang(zh) {
+  --cond: 'Fira Sans Extra Condensed', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+  --sans: 'Fira Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+}
+/* Курсива у иероглифов нет (браузер наклоняет их сам) — крупные заголовки прямые */
+:lang(zh) .h2, :lang(zh) .reels__title, :lang(zh) .platforms__title { font-style: normal; }
+/* 16ch — это ~8 иероглифов: строка главной рвалась посередине фразы */
+@media (min-width: 640px) {
+  :lang(zh) .hero__punch { max-width: 12em; }
+}
 
 /* ---------- База ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -296,6 +308,10 @@ a:hover { color: var(--text); }
 }
 .lang__link:hover { color: var(--text); background: rgba(255,255,255,.06); }
 .lang__link.is-current { color: var(--bg); background: var(--text); }
+/* До 640px четыре языка в меню не помещаются — показываем только те, на которые переключаемся */
+@media (max-width: 639px) {
+  .nav .lang__link.is-current { display: none; }
+}
 
 @media (min-width: 640px) {
   .lang__link { min-width: 38px; height: 30px; font-size: 13px; letter-spacing: .12em; }

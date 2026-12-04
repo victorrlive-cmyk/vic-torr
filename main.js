@@ -6,7 +6,7 @@ const BOOKING_EMAIL = 'vic.torr.live@gmail.com';
 
 document.documentElement.classList.add('js');
 
-// Тексты, которые пишет скрипт: русская версия — /index.html, английская — /en/, беларуская — /be/ (по <html lang>)
+// Тексты, которые пишет скрипт: русская версия — /index.html, английская — /en/, беларуская — /be/, китайская — /zh/ (по <html lang>)
 const TEXTS = {
   ru: {
     where: 'Где слушать', fill: 'Укажите телефон, Telegram или почту.',
@@ -23,10 +23,15 @@ const TEXTS = {
     phone: 'Phone', email: 'Email', sending: 'Sending…', submit: 'Send request',
     fail: 'Could not send. Write to ' + BOOKING_EMAIL + ' or to Dmitriy on Telegram.',
   },
+  'zh-Hans': {
+    where: '在哪里收听', fill: '请填写电话、Telegram 或邮箱。',
+    phone: '电话', email: '邮箱', sending: '发送中…', submit: '发送请求',
+    fail: '发送失败。请发邮件至 ' + BOOKING_EMAIL + '，或通过 Telegram 联系 Dmitriy。',
+  },
 };
 const T = TEXTS[document.documentElement.lang] || TEXTS.ru;
 
-// Переключатель BY/RU/EN: запоминаем выбор — автоопределение по языку браузера больше не вмешивается
+// Переключатель BY/RU/EN/中文: запоминаем выбор — автоопределение по языку браузера больше не вмешивается
 document.querySelectorAll('[data-lang]').forEach((link) => {
   link.addEventListener('click', () => {
     try { localStorage.setItem('lang', link.dataset.lang); } catch (err) { /* приватный режим */ }
