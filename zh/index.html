@@ -19,7 +19,7 @@
       var want = saved || (first.indexOf('zh') === 0 ? 'zh' : first.indexOf('be') === 0 || tz === 'Europe/Minsk' ? 'be' : first.indexOf('ru') === 0 ? 'ru' : 'en');
       if (!/^(ru|be|en|zh)$/.test(want)) want = 'en';
       var go = { ru: '../', be: '../be/', en: '../en/' }[want];
-      if (go && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace(go + location.hash);
+      if (go && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace(go + location.search + location.hash);
     })();
   </script>
   <title>Vic Torr — 后朋克 · 另类 · 摇滚</title>
