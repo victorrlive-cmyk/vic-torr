@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Английская версия SOUND. Зеркало /sound/index.html: общие правки — в обе версии.
+       Пути: общие ассеты сайта — ../../ , стили/скрипт/картинки/видео SOUND — ../ -->
+  <script>
+    // Язык: сохранённый выбор (переключатель RU/EN, общий ключ с главной) → иначе язык системы:
+    // русский/беларуский или часовой пояс Минска — русская, остальные — английская.
+    // Ботов не перенаправляем. Та же логика — в обеих версиях (sound/, sound/en/).
+    (function () {
+      var saved = null, tz = '';
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      var want = saved || (first.indexOf('ru') === 0 || first.indexOf('be') === 0 || tz === 'Europe/Minsk' ? 'ru' : 'en');
+      if (want === 'be') want = 'ru';
+      if (want === 'ru' && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace('../' + location.hash);
+    })();
+  </script>
+  <title>Vic Torr — sound for brands and TV</title>
+  <meta name="description" content="Vic Torr — sound designer, music producer and sonic branding specialist: music and sound for brands, television and events. Mediabrand 2025 awards.">
+  <meta name="theme-color" content="#111111">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.vic-torr.com/sound/en/">
+  <meta property="og:site_name" content="Vic Torr">
+  <meta property="og:title" content="Vic Torr — sound for brands and TV">
+  <meta property="og:description" content="Sonic branding, music for TV and promos, music for events. Mediabrand 2025 awards.">
+  <meta property="og:image" content="https://www.vic-torr.com/sound/images/mediabrand-2025-trio.jpg">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="alternate" hreflang="ru" href="https://www.vic-torr.com/sound/">
+  <link rel="alternate" hreflang="en" href="https://www.vic-torr.com/sound/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.vic-torr.com/sound/en/">
+
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon/favicon-32.png">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/favicon/site.webmanifest">
+
+  <link rel="preload" href="../../fonts/fira-sans-extra-condensed-900i-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/fira-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- База сайта (шрифты, токены, .btn, .privacy, .mark, .lang) + общие блоки corp/ + своё SOUND -->
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../corp/style.css">
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- Яндекс Метрика — тот же счётчик, что на главной и corp/ -->
+  <script>
+    window.YM_ID = 113827995;
+    if (window.YM_ID) {
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + window.YM_ID, 'ym');
+      ym(window.YM_ID, 'init', { ssr: true, webvisor: true, clickmap: true, trackLinks: true, accurateTrackBounce: true });
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Видео, картинки и постеры — в ../media/ и ../images/ (общие с русской версией). -->
+
+  <nav class="corp-nav snd-nav" aria-label="Sections">
+    <div class="corp-nav__in">
+      <a class="snd-nav__logo" href="#top"><img src="../../images/logo-yellow.svg" alt="Vic Torr" width="120" height="40"></a>
+      <a class="corp-nav__link snd-nav__wide" href="#tasks">Tasks</a>
+      <a class="corp-nav__link" href="#awards">Awards</a>
+      <a class="corp-nav__link" href="#branding"><span class="snd-long">Sonic branding</span><span class="snd-short">Branding</span></a>
+      <a class="corp-nav__link" href="#events">Events</a>
+      <a class="corp-nav__link snd-nav__wide" href="#services">What I do</a>
+      <a class="corp-nav__link corp-nav__link--contacts snd-nav__contacts" href="#contacts" aria-label="Contacts">
+        <svg class="corp-nav__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+        <span class="corp-nav__text">Contacts</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <a class="lang__link" href="../" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русская версия">RU</a>
+        <a class="lang__link is-current" href="./" hreflang="en" data-lang="en" aria-current="page" aria-label="English version">EN</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="snd-hero" id="top">
+    <picture class="snd-hero__photo">
+      <source media="(min-width: 640px)" srcset="../images/vic-studio-wide.jpg" width="1424" height="1068">
+      <img src="../images/vic-studio-tall.jpg" alt="Vic Torr at the keyboards in his studio" width="720" height="890" fetchpriority="high">
+    </picture>
+    <span class="snd-hero__shade" aria-hidden="true"></span>
+
+    <div class="corp-wrap snd-hero__in">
+      <div class="snd-hero__text">
+        <p class="snd-hero__roles"><span class="mark"></span>Sound design · Music production · Sonic branding</p>
+        <h1 class="snd-hero__title">Sound that works for the&nbsp;brand</h1>
+        <p class="snd-hero__lead">Music and sound that make a brand recognisable within seconds&nbsp;— for TV channels, advertising and big events. I combine experience as a composer and producer with a background in PR and advertising: here sound is part of the communication, not background.</p>
+        <div class="corp-actions snd-hero__actions">
+          <a class="btn btn--yellow" href="#contacts">Discuss a project</a>
+          <a class="btn btn--line" href="#awards">See the work</a>
+        </div>
+        <p class="snd-hero__proof"><b>Mediabrand 2025</b> · 1st and 3rd place among ~280&nbsp;finalist projects</p>
+      </div>
+
+      <a class="snd-type" href="#tasks" data-phrases="Nobody recognises your brand by ear?|Your promo gets lost on air?|Your event lacks a big moment?|You sound like everyone else?">
+        <span class="snd-type__over">What’s the problem?</span>
+        <span class="snd-type__line"><span class="snd-type__text">Nobody recognises your brand by ear?</span><span class="snd-type__cursor" aria-hidden="true"></span></span>
+        <span class="snd-type__go">There’s a fix</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="snd-proof corp-wrap" aria-label="Key work and clients">
+    <nav class="snd-board" aria-label="My work">
+      <p class="snd-board__head">My work</p>
+      <a class="snd-board__row" href="#awards">
+        <span class="snd-board__name">Mediabrand 2025</span>
+        <span class="snd-board__note">1st and 3rd place · viju promos for Viasat Global</span>
+      </a>
+      <a class="snd-board__row" href="#branding">
+        <span class="snd-board__name">viju TV1000</span>
+        <span class="snd-board__note">sound logos and music for 15&nbsp;viju+ channels</span>
+      </a>
+      <a class="snd-board__row" href="#sber">
+        <span class="snd-board__name">SberPrime</span>
+        <span class="snd-board__note">the overture “Flower and&nbsp;Tsunami” — music for the event</span>
+      </a>
+      <a class="snd-board__row" href="#televershina">
+        <span class="snd-board__name">Televershina</span>
+        <span class="snd-board__note">music design and a live set at Belarus’s main TV award</span>
+      </a>
+    </nav>
+
+    <div class="snd-clients">
+      <p class="snd-board__head">Trusted me with their sound</p>
+      <ul class="snd-clients__list">
+        <li>Viasat Global · viju</li>
+        <li>TNT</li>
+        <li>Sber</li>
+        <li>Wargaming</li>
+        <li>Belarus&nbsp;1</li>
+        <li>V.MAKE Culture</li>
+      </ul>
+    </div>
+  </section>
+
+  <main>
+    <section id="tasks" class="corp-show snd-tasks">
+      <div class="corp-wrap">
+        <div class="corp-head reveal">
+          <p class="corp-head__kind">Task → solution</p>
+          <h2 class="corp-head__title">What people come to&nbsp;me&nbsp;with</h2>
+          <span class="corp-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <ul class="snd-tasks__list">
+          <li class="snd-task reveal">
+            <p class="snd-task__pain">“Nobody recognises our brand by ear”</p>
+            <p class="snd-task__fix">A sound logo and a music platform: fifteen seconds&nbsp;— and people recognise the channel with their eyes closed.</p>
+            <a class="snd-task__go" href="#branding">viju sonic branding<span class="snd-task__arrow" aria-hidden="true">→</span><span class="snd-task__ans"><span class="snd-task__word">solution</span><span class="snd-task__cur" aria-hidden="true"></span></span></a>
+          </li>
+          <li class="snd-task reveal">
+            <p class="snd-task__pain">“Our promo gets lost on air”</p>
+            <p class="snd-task__fix">Music and sound that hold attention to the very last frame. Two such spots won at Mediabrand 2025.</p>
+            <a class="snd-task__go" href="#awards">Award-winning spots<span class="snd-task__arrow" aria-hidden="true">→</span><span class="snd-task__ans"><span class="snd-task__word">solution</span><span class="snd-task__cur" aria-hidden="true"></span></span></a>
+          </li>
+          <li class="snd-task reveal">
+            <p class="snd-task__pain">“Our event lacks a big moment”</p>
+            <p class="snd-task__fix">An original overture or opening that gives the evening its drama&nbsp;— like the one for SberPrime.</p>
+            <a class="snd-task__go" href="#events">Big stages<span class="snd-task__arrow" aria-hidden="true">→</span><span class="snd-task__ans"><span class="snd-task__word">solution</span><span class="snd-task__cur" aria-hidden="true"></span></span></a>
+          </li>
+          <li class="snd-task reveal">
+            <p class="snd-task__pain">“We sound like everyone else”</p>
+            <p class="snd-task__fix">Music is written from scratch for your brand, not picked from stock libraries. One author for the whole cycle&nbsp;— from concept to master and adaptations.</p>
+            <a class="snd-task__go" href="#services">What I do<span class="snd-task__arrow" aria-hidden="true">→</span><span class="snd-task__ans"><span class="snd-task__word">solution</span><span class="snd-task__cur" aria-hidden="true"></span></span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="awards" class="corp-show">
+      <div class="corp-wrap">
+        <div class="corp-head reveal">
+          <span class="corp-head__num" aria-hidden="true">01</span>
+          <p class="corp-head__kind">Viasat Global · viju</p>
+          <h2 class="corp-head__title">Mediabrand 2025</h2>
+          <span class="corp-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <p class="snd-lead reveal">Two viju promos with my music and sound were recognised at the 13th Mediabrand industry awards, which honour the best projects in content promotion. The final featured around 280&nbsp;projects from 56&nbsp;companies.</p>
+
+        <div class="snd-works">
+          <article class="snd-work reveal">
+            <div class="corp-player">
+              <video controls playsinline preload="none" poster="../media/viju-obezyana-poster.jpg">
+                <source src="../media/viju-obezyana.mp4" type="video/mp4">
+              </video>
+              <span class="corp-player__tag" aria-hidden="true"><span class="mark"></span>3rd place</span>
+              <button class="corp-player__play" type="button" aria-label="Watch: The Monkey — trailer for viju+ Premiere" hidden></button>
+            </div>
+            <p class="snd-work__place">3rd place · viju+ Premiere</p>
+            <h3 class="snd-work__title">The Monkey</h3>
+            <p class="snd-work__nom">“Best promo for a foreign film or series”</p>
+            <p class="snd-work__text">A trailer for the horror film based on a Stephen King story: tension built on details, rhythm and sound. Music and sound&nbsp;— Vic&nbsp;Torr.</p>
+          </article>
+
+          <article class="snd-work reveal">
+            <div class="corp-player">
+              <video controls playsinline preload="none" poster="../media/viju-kak-ty-rastesh-poster.jpg">
+                <source src="../media/viju-kak-ty-rastesh.mp4" type="video/mp4">
+              </video>
+              <span class="corp-player__tag" aria-hidden="true"><span class="mark"></span>1st place</span>
+              <button class="corp-player__play" type="button" aria-label="Watch: viju How You Grow — promo" hidden></button>
+            </div>
+            <p class="snd-work__place">1st place · gold</p>
+            <h3 class="snd-work__title">viju How You&nbsp;Grow</h3>
+            <p class="snd-work__nom">“Best promo for an educational programme”</p>
+            <p class="snd-work__text">viju’s own kids’ show starring the doughnuts Vi and Ju. Music and sound&nbsp;— Vic&nbsp;Torr.</p>
+          </article>
+        </div>
+
+        <div class="snd-stage">
+          <div class="snd-stage__text reveal">
+            <p class="snd-work__place">Ceremony · 2025</p>
+            <p class="snd-stage__big">1st&nbsp;&amp;&nbsp;3rd <span>place</span></p>
+            <p class="snd-stage__note">among around 280&nbsp;projects from 56&nbsp;companies</p>
+            <p class="snd-stage__cap">The 13th Mediabrand awards ceremony, Plekhanov Russian University of Economics, 2025.</p>
+          </div>
+          <figure class="snd-photo snd-photo--a reveal">
+            <img src="../images/mediabrand-2025-trio.jpg" alt="Vic Torr and colleagues with Mediabrand awards" width="960" height="1280" loading="lazy">
+            <figcaption class="corp-player__tag"><span class="mark"></span>With the awards</figcaption>
+          </figure>
+          <figure class="snd-photo snd-photo--b reveal">
+            <img src="../images/mediabrand-2025-team.jpg" alt="The team at the Mediabrand 2025 ceremony" width="960" height="1280" loading="lazy">
+            <figcaption class="corp-player__tag">The viju team</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="branding" class="corp-show">
+      <div class="corp-wrap">
+        <div class="corp-head reveal">
+          <span class="corp-head__num" aria-hidden="true">02</span>
+          <p class="corp-head__kind">Sound logos · viju TV1000</p>
+          <h2 class="corp-head__title">Sonic branding</h2>
+          <span class="corp-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <p class="snd-lead reveal">Fifteen seconds in which people recognise the channel with their eyes closed. The sound logos and on-air music are part of a bigger job: all the music and sound design for 15&nbsp;viju+ channels.</p>
+
+        <div class="snd-logos">
+          <article class="snd-logo reveal">
+            <div class="corp-player">
+              <video controls playsinline preload="none" poster="../media/viju-tv1000-action-poster.jpg">
+                <source src="../media/viju-tv1000-action.mp4" type="video/mp4">
+              </video>
+              <button class="corp-player__play" type="button" aria-label="Watch: viju TV1000 action — sound logo" hidden></button>
+            </div>
+            <h3 class="snd-logo__title">viju TV1000 action</h3>
+            <p class="snd-logo__text">Sound logo · 15&nbsp;s</p>
+          </article>
+          <article class="snd-logo reveal">
+            <div class="corp-player">
+              <video controls playsinline preload="none" poster="../media/viju-tv1000-russkoe-poster.jpg">
+                <source src="../media/viju-tv1000-russkoe.mp4" type="video/mp4">
+              </video>
+              <button class="corp-player__play" type="button" aria-label="Watch: viju TV1000 russkoe — sound logo" hidden></button>
+            </div>
+            <h3 class="snd-logo__title">viju TV1000 russkoe</h3>
+            <p class="snd-logo__text">Sound logo · 15&nbsp;s</p>
+          </article>
+          <article class="snd-logo reveal">
+            <div class="corp-player">
+              <video controls playsinline preload="none" poster="../media/viju-tv1000-novella-poster.jpg">
+                <source src="../media/viju-tv1000-novella.mp4" type="video/mp4">
+              </video>
+              <button class="corp-player__play" type="button" aria-label="Watch: viju TV1000 novella — sound logo" hidden></button>
+            </div>
+            <h3 class="snd-logo__title">viju TV1000 novella</h3>
+            <p class="snd-logo__text">Sound logo · 15&nbsp;s</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="corp-show">
+      <div class="corp-wrap">
+        <div class="corp-head reveal">
+          <span class="corp-head__num" aria-hidden="true">03</span>
+          <p class="corp-head__kind">Music for events</p>
+          <h2 class="corp-head__title">Big stages</h2>
+          <span class="corp-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="corp-grid" id="sber">
+          <figure class="corp-video reveal">
+            <div class="corp-player">
+              <video controls playsinline preload="none" poster="../../corp/media/tsvetok-i-tsunami-poster.jpg">
+                <source src="../../corp/media/tsvetok-i-tsunami.mp4" type="video/mp4">
+              </video>
+              <span class="corp-player__tag" aria-hidden="true"><span class="mark"></span>SberPrime</span>
+              <button class="corp-player__play" type="button" aria-label="Watch: Flower and Tsunami — overture for SberPrime" hidden></button>
+            </div>
+            <figcaption>Vic Torr — “Flower and&nbsp;Tsunami”, overture for SberPrime</figcaption>
+          </figure>
+
+          <div class="corp-text reveal">
+            <p class="snd-work__place">Sber · SberPrime</p>
+            <p class="corp-text__big">The overture “Flower and&nbsp;Tsunami”</p>
+            <p>An original composition written for a SberPrime event: music that opens the evening and gives it its drama.</p>
+          </div>
+        </div>
+
+        <div class="corp-grid corp-grid--flip snd-gap" id="televershina">
+          <figure class="corp-video reveal">
+            <a class="snd-soon" href="https://www.youtube.com/watch?v=y-VtMSkkiIM&amp;t=412s" target="_blank" rel="noopener">
+              <img class="snd-soon__img" src="../media/televershina-poster.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="corp-player__tag"><span class="mark"></span>Belarus 1</span>
+              <span class="snd-soon__title">Televershina</span>
+              <span class="snd-soon__go">Watch the excerpt</span>
+            </a>
+            <figcaption>The Televershina ceremony — excerpt from 6:52</figcaption>
+          </figure>
+
+          <div class="corp-text reveal">
+            <p class="snd-work__place">Belarus · broadcast TV</p>
+            <p class="corp-text__big">Televershina</p>
+            <p>Music design and a live performance at the ceremony of Belarus’s main television award.</p>
+            <ul class="corp-facts">
+              <li>Original music written and recorded in the studio for every moment of the awards</li>
+              <li>All musical intros cut to custom lengths and cued live</li>
+              <li>A special live performance by my band ROSTANY during the ceremony itself</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="snd-ask reveal">
+          <p class="snd-ask__text">Need sound of this level for your brand, channel or event?</p>
+          <a class="btn btn--line snd-ask__btn" href="#contacts">Discuss your task</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="snd-cv corp-wrap" aria-labelledby="cv-title">
+      <p class="snd-board__head">Why work with&nbsp;me</p>
+      <ul class="snd-why">
+        <li class="snd-why__item reveal">
+          <span class="snd-why__num">01</span>
+          <p class="snd-why__title">Industry awards</p>
+          <p>1st and 3rd place at Mediabrand 2025 among around 280&nbsp;projects from 56&nbsp;companies.</p>
+        </li>
+        <li class="snd-why__item reveal">
+          <span class="snd-why__num">02</span>
+          <p class="snd-why__title">TV-network scale</p>
+          <p>All the music and sound design for 15&nbsp;viju+ channels&nbsp;— a single sound system, not a one-off track.</p>
+        </li>
+        <li class="snd-why__item reveal">
+          <span class="snd-why__num">03</span>
+          <p class="snd-why__title">I speak marketing</p>
+          <p>A background in PR and advertising: I understand the brief, the audience and the KPIs&nbsp;— and turn them into sound.</p>
+        </li>
+        <li class="snd-why__item reveal">
+          <span class="snd-why__num">04</span>
+          <p class="snd-why__title">Straight from the author</p>
+          <p>No middlemen: composer, sound designer and producer in one person, running the project from idea to master.</p>
+        </li>
+      </ul>
+
+      <h2 class="snd-cv__title" id="cv-title">Profile</h2>
+
+      <div class="snd-cv__cols">
+        <div class="snd-cv__col">
+          <p class="snd-cv__head">Experience</p>
+          <dl class="snd-cv__list">
+            <div class="snd-cv__row">
+              <dt>Sound design, audio</dt>
+              <dd><b>TNT</b> · <b>Viasat Global</b> (viju) — music and sound design for 15&nbsp;viju+ channels</dd>
+            </div>
+            <div class="snd-cv__row">
+              <dt>Songwriting, music production</dt>
+              <dd><b>DALI</b> · <b>ROSTANY</b></dd>
+            </div>
+            <div class="snd-cv__row">
+              <dt>Music for brands</dt>
+              <dd><b>Wargaming</b> — special World of&nbsp;Tanks tracks for official events</dd>
+            </div>
+            <div class="snd-cv__row">
+              <dt>Sound design for games</dt>
+              <dd>Games for <b>macOS</b> and apps for <b>Android</b></dd>
+            </div>
+            <div class="snd-cv__row">
+              <dt>International projects</dt>
+              <dd>Collaboration with <b>V.MAKE Culture</b> — a 50-city project in China</dd>
+            </div>
+            <div class="snd-cv__row">
+              <dt>Sports events</dt>
+              <dd><b>Ice Hockey World Championship</b>, Minsk, 2014 — ROSTANY</dd>
+            </div>
+            <div class="snd-cv__row">
+              <dt>PR</dt>
+              <dd><b>IBA</b></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="snd-cv__col">
+          <p class="snd-cv__head">Education</p>
+          <dl class="snd-cv__list">
+            <div class="snd-cv__row">
+              <dt>Linguistics</dt>
+              <dd><b>VSU</b></dd>
+            </div>
+            <div class="snd-cv__row">
+              <dt>PR and advertising</dt>
+              <dd><b>MSLU</b>, Minsk</dd>
+            </div>
+          </dl>
+
+          <p class="snd-cv__head snd-cv__head--gap">Public activity</p>
+          <dl class="snd-cv__list">
+            <div class="snd-cv__row">
+              <dt>European Youth Parliament</dt>
+              <dd><b>European Youth Parliament</b></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="corp-personal">
+      <div class="corp-wrap">
+        <div class="corp-head reveal">
+          <span class="corp-head__num" aria-hidden="true">04</span>
+          <p class="corp-head__kind">Skills</p>
+          <h2 class="corp-head__title">What I&nbsp;do</h2>
+          <span class="corp-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <p class="corp-personal__lead reveal">A PR person, a brand specialist and a musician in one.</p>
+
+        <ol class="corp-parts snd-parts">
+          <li class="corp-part reveal">
+            <span class="corp-part__num">01</span>
+            <h3 class="corp-part__title">Sonic branding</h3>
+            <p>Sound identity for a brand or channel: audio logo, music platform, sound guidelines. All the music and sound design for 15&nbsp;viju+ channels.</p>
+          </li>
+          <li class="corp-part reveal">
+            <span class="corp-part__num">02</span>
+            <h3 class="corp-part__title">TV and promo</h3>
+            <p>Music and sound for trailers, promos and on-air branding. Mediabrand 2025 awards.</p>
+          </li>
+          <li class="corp-part reveal">
+            <span class="corp-part__num">03</span>
+            <h3 class="corp-part__title">Music for events</h3>
+            <p>Overtures, openings and music design for ceremonies and TV broadcasts.</p>
+          </li>
+          <li class="corp-part reveal">
+            <span class="corp-part__num">04</span>
+            <h3 class="corp-part__title">Production and mastering</h3>
+            <p>Songwriting, arrangement, live instruments, mixing and mastering&nbsp;— the full cycle in one pair of hands.</p>
+          </li>
+        </ol>
+
+        <ol class="snd-steps">
+          <li class="snd-step reveal">
+            <span class="snd-step__num">01</span>
+            <h3 class="snd-step__title">Brief</h3>
+            <p>The brand’s goal, audience, channels and deadlines.</p>
+          </li>
+          <li class="snd-step reveal">
+            <span class="snd-step__num">02</span>
+            <h3 class="snd-step__title">Concept</h3>
+            <p>How the brand should sound and what the listener should feel.</p>
+          </li>
+          <li class="snd-step reveal">
+            <span class="snd-step__num">03</span>
+            <h3 class="snd-step__title">Production</h3>
+            <p>Music, sound design, mixing and mastering for broadcast and digital.</p>
+          </li>
+          <li class="snd-step reveal">
+            <span class="snd-step__num">04</span>
+            <h3 class="snd-step__title">Adaptations</h3>
+            <p>Versions and cut-downs for every format and platform.</p>
+          </li>
+        </ol>
+
+        <div class="corp-final reveal">
+          <p class="corp-final__phrase">Let’s find how your brand sounds</p>
+          <p class="snd-final__note">Describe your task in a couple of lines&nbsp;— I’ll reply personally and suggest where to start.</p>
+          <a class="btn btn--yellow corp-final__cta" href="https://t.me/vicvillian" target="_blank" rel="noopener">Message on&nbsp;Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="corp-show corp-contacts">
+      <div class="corp-wrap">
+        <div class="corp-head reveal">
+          <span class="corp-head__num" aria-hidden="true">05</span>
+          <p class="corp-head__kind">Write or call</p>
+          <h2 class="corp-head__title">Contacts</h2>
+          <span class="corp-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <ul class="corp-contacts__list reveal">
+          <li class="corp-contacts__row">
+            <span class="corp-contacts__label">Telegram</span>
+            <a class="corp-contacts__value" href="https://t.me/vicvillian" target="_blank" rel="noopener">@vicvillian</a>
+          </li>
+          <li class="corp-contacts__row">
+            <span class="corp-contacts__label">Phone</span>
+            <a class="corp-contacts__value" href="tel:+79858520121">+7&nbsp;(985)&nbsp;852-01-21</a>
+          </li>
+          <li class="corp-contacts__row">
+            <span class="corp-contacts__label">Email</span>
+            <a class="corp-contacts__value" href="mailto:vic.torr.live@gmail.com">vic.torr.live@gmail.com</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="corp-foot">
+    <div class="corp-wrap corp-foot__in">
+      <img class="corp-foot__logo" src="../../images/logo-yellow.svg" alt="Vic Torr">
+      <div class="corp-foot__info">
+        <div>Sound and music: <a href="https://t.me/vicvillian" target="_blank" rel="noopener">Telegram</a> · <a href="tel:+79858520121">+7&nbsp;(985)&nbsp;852-01-21</a> · <a href="mailto:vic.torr.live@gmail.com">vic.torr.live@gmail.com</a></div>
+        <div>© 2026 Vic Torr · <a href="../../en/">vic-torr.com</a> · <a href="#privacy" data-privacy>privacy policy</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy policy — копия dialog#privacy с /en/ -->
+  <dialog class="privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="privacy__body">
+      <button type="button" class="privacy__close" data-close aria-label="Close">×</button>
+      <h2 class="h2 privacy__title" id="privacy-title">Privacy policy</h2>
+      <p>This site uses the Yandex Metrica counter (Yandex LLC): it collects anonymised visit and navigation statistics — pages, referral source, device type, approximate location — and uses cookies for this. To improve the site, the counter also records on-page actions anonymously — scrolling, movements and clicks (Webvisor); the text you type into form fields is not recorded. You can disable cookies in your browser settings — the site will keep working.</p>
+      <p>Personal data — phone number, Telegram username, email address and message text — is processed only if you send a request through the BOOKING form yourself or write to us directly.</p>
+      <p>The data is used solely to contact you and discuss a concert or collaboration. We do not sell, publish or pass it on to third parties, except where required by law. Requests are delivered via Telegram and email.</p>
+      <p>By submitting the form, you consent to the processing of this data for that purpose. The data is kept no longer than necessary to reply and to continue the conversation about your request.</p>
+      <p>Subscribing to the Telegram channel happens on Telegram’s side — the site does not receive or store subscriber data.</p>
+      <p>To check, change or delete your data, write to <a href="mailto:vic.torr.live@gmail.com">vic.torr.live@gmail.com</a>.</p>
+    </div>
+  </dialog>
+
+  <script src="../main.js"></script>
+</body>
+</html>

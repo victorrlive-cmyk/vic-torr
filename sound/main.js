@@ -3,6 +3,13 @@
 
 document.documentElement.classList.add('js');
 
+// Переключатель RU/EN: запоминаем выбор (тот же ключ, что на главной)
+document.querySelectorAll('[data-lang]').forEach(function (link) {
+  link.addEventListener('click', function () {
+    try { localStorage.setItem('lang', link.dataset.lang); } catch (err) { /* приватный режим */ }
+  });
+});
+
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Свой плеер: постер + жёлтая Play, нативные controls только после старта

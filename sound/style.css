@@ -12,6 +12,11 @@
 .snd-nav__logo img { display: block; height: 30px; width: auto; }
 .snd-nav__wide { display: none; }
 .snd-nav__contacts { margin-left: 4px; color: var(--text); }
+/* Переключатель RU/EN (стили .lang — в общем ../style.css). До 640px меню тесное:
+   показываем только язык, на который переключаемся */
+@media (max-width: 639px) {
+  .snd-nav .lang__link.is-current { display: none; }
+}
 
 /* ---------- 1. Первый экран: фото в студии ----------
    До 640px — вертикальный кадр полосой сверху, текст ниже, заходит на затемнение.

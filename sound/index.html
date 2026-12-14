@@ -3,6 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Английская версия — en/index.html: зеркало этой страницы, общие правки вносить в обе. -->
+  <script>
+    // Язык: сохранённый выбор (переключатель RU/EN, общий ключ с главной) → иначе язык системы:
+    // русский/беларуский или часовой пояс Минска — русская, остальные — английская.
+    // Ботов не перенаправляем. Та же логика — в обеих версиях (sound/, sound/en/).
+    (function () {
+      var saved = null, tz = '';
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      var want = saved || (first.indexOf('ru') === 0 || first.indexOf('be') === 0 || tz === 'Europe/Minsk' ? 'ru' : 'en');
+      if (want === 'be') want = 'ru';
+      if (want !== 'ru' && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace('en/' + location.hash);
+    })();
+  </script>
   <title>Vic Torr — звук для брендов и ТВ</title>
   <meta name="description" content="Vic Torr — саунд-дизайнер, музыкальный продюсер и специалист по саунд-брендингу: музыка и звук для брендов, телевидения и событий. Награды «Медиабренд-2025».">
   <meta name="theme-color" content="#111111">
@@ -14,6 +29,10 @@
   <meta property="og:description" content="Саунд-брендинг, музыка для ТВ и промо, музыка под событие. Награды «Медиабренд-2025».">
   <meta property="og:image" content="https://www.vic-torr.com/sound/images/mediabrand-2025-trio.jpg">
   <meta property="og:locale" content="ru_RU">
+
+  <link rel="alternate" hreflang="ru" href="https://www.vic-torr.com/sound/">
+  <link rel="alternate" hreflang="en" href="https://www.vic-torr.com/sound/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.vic-torr.com/sound/en/">
 
   <link rel="icon" href="/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon/favicon-32.png">
@@ -65,6 +84,10 @@
         <svg class="corp-nav__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
         <span class="corp-nav__text">Контакты</span>
       </a>
+      <div class="lang" role="group" aria-label="Язык">
+        <a class="lang__link is-current" href="./" hreflang="ru" data-lang="ru" aria-current="page" aria-label="Русская версия">RU</a>
+        <a class="lang__link" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+      </div>
     </div>
   </nav>
 
