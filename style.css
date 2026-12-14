@@ -311,6 +311,9 @@ a:hover { color: var(--text); }
 /* До 640px четыре языка в меню не помещаются — показываем только те, на которые переключаемся */
 @media (max-width: 639px) {
   .nav .lang__link.is-current { display: none; }
+  /* «Польза» в меню до 640px не помещается вместе с языками — пункт только с 640px,
+     сама секция #useful на странице остаётся */
+  .nav__link--useful { display: none; }
 }
 
 @media (min-width: 640px) {
@@ -319,8 +322,10 @@ a:hover { color: var(--text); }
 
 @media (min-width: 640px) {
   .nav { position: sticky; }
-  .nav__in { justify-content: flex-start; gap: 32px; }
-  .nav__link { height: 56px; font-size: 14px; letter-spacing: .16em; }
+  /* Отступы и разрядка сжимаются к 640px, чтобы пункты и языки влезали на iPad;
+     с ~1230px — как в макете: 32px и .16em */
+  .nav__in { justify-content: flex-start; gap: clamp(6px, 4.4vw - 22px, 32px); }
+  .nav__link { height: 56px; font-size: 14px; letter-spacing: clamp(.04em, .32vw - 1px, .16em); }
   .nav__link--contacts { margin-left: auto; }
   .nav__text { display: inline; }
 }
@@ -841,6 +846,43 @@ a:hover { color: var(--text); }
 .diary .btn--yellow:hover { box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 .diary__legal { font-size: 12px; line-height: 1.45; }
 .diary__legal a { color: var(--text); }
+
+/* ---------- Польза: бесплатные инструменты (между музыкой и лайвом) ---------- */
+.useful .eyebrow { color: var(--text); }
+.useful__title { font-size: clamp(44px, 5.4vw, 72px); line-height: .9; }
+.useful__text { display: flex; flex-direction: column; gap: 12px; }
+/* Название скрипта — жёлтая пилюля с красным маркером, как подпись раздела */
+.useful__name {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 1px 11px 2px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: .95em;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.useful__name .mark { box-shadow: none; }
+/* Главная фраза — тонкое жёлтое подчёркивание, пара к красному ниже */
+.useful__hl {
+  color: inherit;
+  background: none;
+  text-decoration: underline 1px var(--accent);
+  text-underline-offset: 4px;
+}
+/* Тонкое красное подчёркивание: пост-продакшн, кино, ТВ (решение Vic — исключение из правила «красный только маркеры») */
+.useful__ul {
+  text-decoration: underline 1px var(--red);
+  text-underline-offset: 4px;
+}
+.useful__btn { align-self: flex-start; padding: 0 32px; }
+.useful__note a { color: var(--text); }
+@media (max-width: 639px) {
+  .useful__btn { align-self: stretch; padding: 0 20px; }
+}
 
 /* ---------- 04 — об этом человеке ---------- */
 .bio { max-width: 62ch; font-size: 16px; line-height: 1.6; text-wrap: pretty; }

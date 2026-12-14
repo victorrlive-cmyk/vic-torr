@@ -166,6 +166,12 @@ document.addEventListener('click', (e) => {
     goal('platform_click', { release: group ? group.dataset.release : 'artist', platform: found ? found[1] : 'other' });
   }
 
+  // «Польза»: скачивание скрипта с GitHub
+  if (href.includes('github.com/victorrlive-cmyk/vic-torr-bitwig-video')) {
+    goal('useful_github');
+    return;
+  }
+
   // Канал — отдельная цель, это подписка, а не букинг. Отправка формы — в обработчике submit ниже
   if (href.includes('t.me/vic_torr_808')) {
     goal('telegram_click', { place: el.closest('[id]') ? el.closest('[id]').id : 'hero' });
