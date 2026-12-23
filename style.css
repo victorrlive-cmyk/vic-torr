@@ -189,9 +189,12 @@ a:hover { color: var(--text); }
 
 /* ---------- 1. Первый экран (широкий ≥ 640px) ---------- */
 @media (min-width: 640px) {
+  /* Высота — не больше окна минус меню (56px): на низких экранах (MacBook Air)
+     кнопки и меню должны быть видны без прокрутки */
   .hero {
-    min-height: 620px;
-    height: 62vw;
+    min-height: 500px;
+    height: min(62vw, calc(100vh - 56px));
+    height: min(62vw, calc(100svh - 56px));
     max-height: 760px;
     flex-direction: row;
     align-items: flex-end;
@@ -216,7 +219,8 @@ a:hover { color: var(--text); }
     max-width: 1120px;
     margin: 0 auto;
     padding: 0 clamp(24px, 3vw, 40px) clamp(40px, 4vw, 64px);
-    gap: 18px;
+    padding-bottom: clamp(28px, min(4vw, 5vh), 64px);
+    gap: clamp(10px, 2.2vh, 18px);
   }
   .hero__cities {
     margin: 0; padding: 0;
@@ -225,8 +229,8 @@ a:hover { color: var(--text); }
     font-size: 12px;
   }
   .hero__cities .mark { width: 9px; height: 9px; }
-  .hero__logo img { height: clamp(180px, 20vw, 260px); }
-  .hero__punch { max-width: 16ch; font-size: 3.4vw; line-height: 1.04; }
+  .hero__logo img { height: clamp(130px, min(20vw, 29vh), 260px); }
+  .hero__punch { max-width: 16ch; font-size: min(3.4vw, 5.8vh); line-height: 1.04; }
   .hero__genre { font-size: 15px; }
   .hero__btns { flex-direction: row; gap: 12px; }
   .hero__btns .btn { min-width: 220px; height: 58px; font-size: 22px; }
