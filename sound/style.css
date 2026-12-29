@@ -736,6 +736,11 @@
 .snd-task:hover .snd-task__peek img { animation: none; opacity: 1; }
 @keyframes snd-glow { 0%, 50%, 100% { opacity: .4; } 25% { opacity: 1; } }
 
+/* «Что я делаю»: карточка целиком ведёт к работам, ссылка прижата к низу */
+.snd-parts .corp-part { position: relative; }
+.snd-part__go { margin-top: auto; padding-top: 12px; letter-spacing: .14em; }
+.snd-parts .corp-part:hover .snd-task__arrow { transform: translateX(3px); }
+
 /* Пришли из карточки задачи — Play первого ролика пульсирует */
 .is-hint .corp-player__play::before { animation: snd-ring 1.2s ease-out 4; }
 

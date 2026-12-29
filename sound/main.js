@@ -78,7 +78,7 @@ document.querySelectorAll('.snd-more').forEach(function (btn) {
   });
 });
 
-// Из карточки задачи — в раздел с решением: Play первого ролика пульсирует, подсказывая, что нажать
+// Из карточки задачи или услуги — в раздел с решением: Play первого ролика пульсирует, подсказывая, что нажать
 document.querySelectorAll('.snd-task__go').forEach(function (link) {
   link.addEventListener('click', function () {
     var player = document.querySelector(link.getAttribute('href') + ' .corp-player');
@@ -86,7 +86,7 @@ document.querySelectorAll('.snd-task__go').forEach(function (link) {
     player.classList.remove('is-hint');
     void player.offsetWidth;
     player.classList.add('is-hint');
-    goal('task_click', { section: link.getAttribute('href') });
+    goal(link.classList.contains('snd-part__go') ? 'service_click' : 'task_click', { section: link.getAttribute('href') });
   });
 });
 
