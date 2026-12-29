@@ -41,6 +41,55 @@ players.forEach(function (player) {
   });
 });
 
+// Постеры категорий подгружаются при подходе к карточке: роликов много, а страница должна открываться быстро
+var setPoster = function (video) { video.poster = video.getAttribute('data-poster'); };
+var lazyPosters = document.querySelectorAll('video[data-poster]');
+if ('IntersectionObserver' in window) {
+  var posterWatch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      setPoster(entry.target);
+      posterWatch.unobserve(entry.target);
+    });
+  }, { rootMargin: '800px 0px' });
+  lazyPosters.forEach(function (video) { posterWatch.observe(video); });
+} else {
+  lazyPosters.forEach(setPoster);
+}
+
+// «Смотреть ещё»: без JS все ролики видны сразу, кнопки нет
+document.querySelectorAll('.snd-more').forEach(function (btn) {
+  var box = document.getElementById(btn.getAttribute('aria-controls'));
+  var label = btn.querySelector('.snd-more__text');
+  var moreText = label.textContent;
+  box.hidden = true;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    var open = box.hidden;
+    box.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? btn.getAttribute('data-less') : moreText;
+    if (open) {
+      goal('more_click', { section: box.id });
+    } else {
+      box.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      btn.scrollIntoView({ block: 'center' });
+    }
+  });
+});
+
+// Из карточки задачи — в раздел с решением: Play первого ролика пульсирует, подсказывая, что нажать
+document.querySelectorAll('.snd-task__go').forEach(function (link) {
+  link.addEventListener('click', function () {
+    var player = document.querySelector(link.getAttribute('href') + ' .corp-player');
+    if (!player) return;
+    player.classList.remove('is-hint');
+    void player.offsetWidth;
+    player.classList.add('is-hint');
+    goal('task_click', { section: link.getAttribute('href') });
+  });
+});
+
 if ('IntersectionObserver' in window) {
   var revealer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -125,7 +174,7 @@ if (typer) {
   typer.addEventListener('click', function () { goal('hero_task_click', { phrase: out.textContent }); });
 }
 
-// «→ решение» в карточках задач: слово допечатывается, когда карточка появилась на экране
+// «Решение» в карточках задач: слово допечатывается, когда карточка появилась на экране, затем подчёркивается
 var answers = document.querySelectorAll('.snd-task__word');
 if (answers.length && !reduceMotion && 'IntersectionObserver' in window) {
   var typeWord = function (el, delay) {
@@ -135,6 +184,7 @@ if (answers.length && !reduceMotion && 'IntersectionObserver' in window) {
       i++;
       el.textContent = word.slice(0, i);
       if (i < word.length) setTimeout(tick, 70 + Math.random() * 50);
+      else setTimeout(function () { el.parentNode.classList.remove('is-typing'); }, 500);
     }, delay);
   };
   var answerWatch = new IntersectionObserver(function (entries) {
@@ -149,6 +199,7 @@ if (answers.length && !reduceMotion && 'IntersectionObserver' in window) {
   answers.forEach(function (el) {
     el.setAttribute('data-word', el.textContent);
     el.textContent = '';
+    el.parentNode.classList.add('is-typing');
     answerWatch.observe(el);
   });
 }

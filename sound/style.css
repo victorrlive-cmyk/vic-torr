@@ -408,7 +408,7 @@
   text-transform: uppercase;
   text-wrap: balance;
 }
-.snd-task__fix { flex: 1; font-size: 16px; line-height: 1.5; color: var(--gray); text-wrap: pretty; }
+.snd-task__fix { flex: 1; font-size: 17px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
 .snd-task__go {
   display: flex; align-items: center; gap: 10px;
   width: fit-content;
@@ -423,33 +423,28 @@
 }
 .snd-task__arrow { font-size: 16px; letter-spacing: 0; transition: var(--ease); }
 .snd-task__go:hover { color: var(--text); }
-.snd-task__go:hover .snd-task__arrow { transform: translateX(3px); }
-/* «решение» допечатывается при появлении карточки (main.js); жёлтый курсор мигает всегда */
+.snd-task:hover .snd-task__arrow { transform: translateX(3px); }
+/* Вопрос → «Решение» → ответ. Слово допечатывается (main.js), жёлтый курсор гаснет
+   и вместо него прочерчивается тонкая линия. Без JS линия видна сразу */
 .snd-task__ans {
-  display: inline-flex; align-items: center;
+  display: flex; align-items: center;
+  min-height: 30px;
+  margin: 4px 0 -6px;
   font-family: var(--cond);
   font-style: italic;
   font-weight: 900;
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1;
-  letter-spacing: 0;
   text-transform: uppercase;
 }
-.snd-task__cur {
-  display: inline-block;
-  width: .5em; height: .82em;
-  margin-left: .08em;
-  background: var(--accent);
-  animation: snd-blink 1.06s steps(1, end) infinite;
-}
-/* При наведении под «решением» слева направо прочерчивается жёлтая линия, курсор замирает */
 .snd-task__word {
-  padding-bottom: 4px;
-  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 3px no-repeat;
-  transition: background-size 300ms cubic-bezier(.2,.7,.2,1);
+  padding-bottom: 5px;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
+  transition: background-size 600ms cubic-bezier(.2,.7,.2,1);
 }
-.snd-task__go:hover .snd-task__word, .snd-task__go:focus-visible .snd-task__word { background-size: 100% 3px; }
-.snd-task__go:hover .snd-task__cur, .snd-task__go:focus-visible .snd-task__cur { animation: none; }
+.snd-task__cur { display: none; width: .5em; height: .82em; margin-left: .08em; background: var(--accent); animation: snd-blink 1.06s steps(1, end) infinite; }
+.is-typing .snd-task__word { background-size: 0 2px; }
+.is-typing .snd-task__cur { display: inline-block; }
 @keyframes snd-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .snd-task__cur { animation: none; } }
 
@@ -629,3 +624,151 @@
   .snd-step { grid-template-columns: minmax(0, 1fr); padding: 24px 0 26px; border-bottom: 1px solid var(--line); }
   .snd-step__num { grid-row: auto; margin-bottom: 14px; }
 }
+
+/* ---------- Категории работ: логотипы, имидж, промо ---------- */
+.snd-lead--credit { margin-bottom: 18px; }
+.snd-credit {
+  max-width: 56ch;
+  margin-bottom: 44px;
+  padding-left: 16px;
+  border-left: 2px solid rgba(244,244,242,.32);
+  font-size: 17px; line-height: 1.5;
+  color: var(--gray);
+  text-wrap: pretty;
+}
+.snd-logo--lead .snd-logo__title { font-size: clamp(36px, 4vw, 56px); }
+.snd-pairs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 36px; }
+.snd-extra { margin-top: 36px; }
+
+/* «Смотреть ещё»: полоса на всю ширину, стрелка плавно зовёт вниз */
+.snd-more {
+  display: flex; align-items: center; gap: 6px 16px;
+  width: 100%;
+  min-height: 76px;
+  margin-top: 40px;
+  padding: 12px 14px 12px 20px;
+  border: 1px solid rgba(244,244,242,.32);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--ease);
+}
+.snd-more:hover { transform: translateY(-1px); border-color: var(--text); }
+.snd-more__text {
+  font-family: var(--cond);
+  font-style: italic; font-weight: 900;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.snd-more__count {
+  font-family: var(--cond);
+  font-style: italic; font-weight: 900;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--gray);
+  white-space: nowrap;
+}
+.snd-more__arrow {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+  width: 48px; height: 48px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: snd-ring 2.4s ease-out infinite;
+}
+.snd-more__arrow::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 12px; height: 12px;
+  margin: -9px 0 0 -7.5px;
+  border: solid var(--bg);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  animation: snd-nudge 2.4s ease-in-out infinite;
+}
+.snd-more[aria-expanded="true"] .snd-more__count { visibility: hidden; }
+.snd-more[aria-expanded="true"] .snd-more__arrow { transform: rotate(180deg); }
+.snd-more[aria-expanded="true"] .snd-more__arrow, .snd-more[aria-expanded="true"] .snd-more__arrow::before { animation: none; }
+@keyframes snd-ring {
+  0% { box-shadow: 0 0 0 0 rgba(242,233,0,.5); }
+  60%, 100% { box-shadow: 0 0 0 16px rgba(242,233,0,0); }
+}
+@keyframes snd-nudge { 0%, 60%, 100% { translate: 0 -2px; } 30% { translate: 0 4px; } }
+
+/* Переход после категории: заказать такое же или смотреть дальше */
+.snd-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(244,244,242,.32);
+}
+.snd-next__q { font-family: var(--cond); font-weight: 700; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; text-wrap: balance; }
+.snd-next__btn { min-height: 54px; padding: 0 28px; font-size: 18px; }
+.snd-next__go { position: relative; display: flex; flex-direction: column; gap: 4px; padding-right: 36px; color: var(--text); text-decoration: none; transition: var(--ease); }
+.snd-next__go:hover { color: var(--text); transform: translateY(-1px); }
+.snd-next__go::after { content: '↓'; position: absolute; right: 4px; bottom: 0; font-family: var(--cond); font-weight: 900; font-size: 24px; line-height: 1; }
+.snd-next__over { font-size: 13px; color: var(--gray); }
+.snd-next__name { font-family: var(--cond); font-style: italic; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase; }
+
+/* Превью работ в карточках задач: подсветка бежит по кадрам; кликается вся карточка */
+.snd-task { position: relative; transition: border-color 120ms ease, opacity 700ms cubic-bezier(.2,.7,.2,1), transform 700ms cubic-bezier(.2,.7,.2,1); }
+.snd-task:hover { border-color: rgba(244,244,242,.4); }
+.snd-task__go::before { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+.snd-task__peek { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; height: 84px; }
+.snd-task__peek img {
+  display: block;
+  width: 100%; height: 100%; min-height: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  opacity: .4;
+  animation: snd-glow 4.8s ease-in-out infinite;
+}
+.snd-task__peek img:nth-child(2) { animation-delay: 1.2s; }
+.snd-task__peek img:nth-child(3) { animation-delay: 2.4s; }
+.snd-task:hover .snd-task__peek img { animation: none; opacity: 1; }
+@keyframes snd-glow { 0%, 50%, 100% { opacity: .4; } 25% { opacity: 1; } }
+
+/* Пришли из карточки задачи — Play первого ролика пульсирует */
+.is-hint .corp-player__play::before { animation: snd-ring 1.2s ease-out 4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .snd-more__arrow, .snd-more__arrow::before, .is-hint .corp-player__play::before { animation: none; }
+  .snd-task__peek img { animation: none; opacity: .85; }
+}
+
+.snd-nav__xl { display: none; }
+/* Меню с «Промо» должно влезать целиком на телефоне и планшете */
+@media (max-width: 639px) {
+  .snd-nav .corp-nav__in { gap: 10px; }
+  .snd-nav__logo img { height: 24px; }
+  .snd-nav .corp-nav__link { letter-spacing: 0; }
+}
+@media (min-width: 640px) and (max-width: 999px) { .snd-nav .corp-nav__in { gap: 18px; } }
+@media (min-width: 640px) and (max-width: 819px) { .snd-nav__wide { display: none; } }
+@media (min-width: 640px) and (max-width: 719px) { .snd-nav .corp-nav__in { gap: 12px; } .snd-nav .corp-nav__link { letter-spacing: 0; } }
+@media (min-width: 640px) {
+  .snd-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+  .snd-more { padding: 14px 20px 14px 28px; }
+  .snd-next { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .snd-next__go { grid-column: 1 / -1; width: fit-content; }
+  .snd-task__peek { height: 104px; }
+}
+@media (min-width: 900px) {
+  .snd-logo--lead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); align-items: end; }
+  .snd-logo--lead .corp-player { margin-bottom: 0; }
+  .snd-pairs--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .snd-pairs--four .snd-logo__title { font-size: 22px; }
+  .snd-pairs--four .corp-player__play::before { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  .snd-pairs--four .corp-player__play::after { margin: -9px 0 0 -5px; border-width: 9px 0 9px 15px; }
+  .snd-next { grid-template-columns: minmax(0, 1fr) auto auto; gap: 40px; }
+  .snd-next__go { grid-column: auto; }
+}
+@media (min-width: 1000px) { .snd-nav__xl { display: flex; } }
